@@ -5,6 +5,9 @@ PulseBI is an AI-assisted business intelligence app for an e-commerce retailer. 
 
 The project was built for the DDL Labs **AI Data Analyst & Business Intelligence Agent** take-home assignment. Its focus is reproducible data processing, business metrics, controlled database access, grounded answers, clear error handling, and a runnable local project.
 
+## Video
+https://drive.google.com/file/d/1f87C913QV3mSnBHSA5rxZcDgPlDKzkd_/view?usp=sharing
+
 ## Contents
 
 - [What the app does](#what-the-app-does)
