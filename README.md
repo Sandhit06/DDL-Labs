@@ -1,4 +1,5 @@
-# PulseBI
+<h1 align="center">PulseBI</h1> 
+<img width="1774" height="887" alt="PulseBI Executive Intelligence Dashboard" src="https://github.com/user-attachments/assets/cc924161-e21c-48c4-80ff-fab49f5f14a9" />
 
 PulseBI is an AI-assisted business intelligence app for an e-commerce retailer. It ingests customer, product, order, and order-item CSV files, cleans them into a local SQLite database, and serves dashboard metrics and natural-language analysis through a FastAPI API and browser UI.
 
@@ -299,3 +300,29 @@ The sibling `DDL Lbs` folder in the supplied workspace contains the assignment P
 - **Charts appear unstyled or blank:** Confirm the browser can reach the Tailwind and Chart.js CDN URLs and inspect the browser console for blocked network requests.
 - **Docker ignores an LLM key:** Confirm the key is in the project-root `.env` file and that Compose was started from the directory containing `docker-compose.yml`.
 
+## Developer
+<table>
+    <tr align="center">
+        <td>
+        Sandhit Karmakar
+        <p align="center">
+            <img src = "https://avatars.githubusercontent.com/u/90787826?v=4" width="150" height="150" alt="Dhruv Shah">
+        </p>
+            <p align="center">
+                <a href="https://github.com/Sandhit06">
+                    <img src="https://res.cloudinary.com/dyz1paeem/image/upload/v1793130084/round-collaboration-social-github-code-circle-network-icon_rk5x5t.svg" width="36" height="36" alt="GitHub"/>
+                </a>
+                <a href="https://www.linkedin.com/in/sandhit-karmakar/" target="_blank">
+                    <img src="https://res.cloudinary.com/dyz1paeem/image/upload/v1793130084/network-linkedin-social-connection-circular-circle-media-icon_vdou3m.svg" width="36" height="36" alt="LinkedIn"/>
+                </a>
+                <a href="mailto:sandhitkarmakar@gmail.com" target="_blank">
+                    <img src="https://res.cloudinary.com/dyz1paeem/image/upload/v1793129062/share-send-email-chat-circle-message-mail-icon_u4rx53.svg" width="36" height="36" alt="Email"/>
+                </a>
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p align="center">
+    Made with ❤️ by <a href="https://github.com/Sandhit06">Sandhit Karmakar</a>
+</p>
