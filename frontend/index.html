@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>PulseBI — AI Data Analyst &amp; Business Intelligence Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F5F5F7;
+      --bg-mesh-1: rgba(0, 113, 227, 0.11);
+      --bg-mesh-2: rgba(94, 92, 230, 0.10);
+      --bg-mesh-3: rgba(52, 199, 89, 0.08);
+      --glass-surface: rgba(255, 255, 255, 0.62);
+      --glass-surface-strong: rgba(255, 255, 255, 0.80);
+      --glass-chrome: rgba(255, 255, 255, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.76);
+      --glass-hairline: rgba(15, 23, 42, 0.075);
+      --text-primary: #1D1D1F;
+      --text-secondary: #515154;
+      --text-tertiary: #6E6E73;
+      --accent: #0071E3;
+      --accent-soft: rgba(0, 113, 227, 0.12);
+      --success: #248A3D;
+      --success-soft: rgba(52, 199, 89, 0.14);
+      --brand-live-ink: #1F6F36;
+      --danger: #D70015;
+      --danger-soft: rgba(255, 59, 48, 0.12);
+      --warning: #B25000;
+      --warning-soft: rgba(255, 159, 10, 0.16);
+      --shadow-card: 0 18px 44px -28px rgba(22, 36, 64, 0.30), 0 3px 10px rgba(22, 36, 64, 0.045);
+      --shadow-card-hover: 0 24px 52px -28px rgba(22, 36, 64, 0.34), 0 8px 18px rgba(22, 36, 64, 0.07);
+      --shadow-chrome: 0 16px 42px -22px rgba(24, 37, 64, 0.27), 0 2px 8px rgba(24, 37, 64, 0.05);
+      --shadow-drawer: -18px 0 50px rgba(0, 0, 0, 0.16);
+      --blur-surface: 28px;
+      --blur-chrome: 30px;
+    }
+
+    html.dark {
+      --bg-canvas: #090A0F;
+      --bg-mesh-1: rgba(10, 132, 255, 0.18);
+      --bg-mesh-2: rgba(94, 92, 230, 0.16);
+      --bg-mesh-3: rgba(48, 209, 88, 0.10);
+      --glass-surface: rgba(30, 32, 40, 0.68);
+      --glass-surface-strong: rgba(38, 40, 50, 0.88);
+      --glass-chrome: rgba(24, 26, 34, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-hairline: rgba(255, 255, 255, 0.10);
+      --text-primary: #F5F5F7;
+      --text-secondary: #C7C7CC;
+      --text-tertiary: #8E8E93;
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.20);
+      --success: #30D158;
+      --success-soft: rgba(48, 209, 88, 0.18);
+      --brand-live-ink: #62D982;
+      --danger: #FF453A;
+      --danger-soft: rgba(255, 69, 58, 0.18);
+      --warning: #FF9F0A;
+      --warning-soft: rgba(255, 159, 10, 0.20);
+      --shadow-card: 0 24px 54px -28px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.20);
+      --shadow-card-hover: 0 30px 64px -28px rgba(0, 0, 0, 0.78), 0 8px 18px rgba(0, 0, 0, 0.25);
+      --shadow-chrome: 0 20px 48px -24px rgba(0, 0, 0, 0.72), 0 2px 10px rgba(0, 0, 0, 0.24);
+      --shadow-drawer: -24px 0 60px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(at 12% 8%, var(--bg-mesh-1) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, var(--bg-mesh-2) 0px, transparent 46%),
+        radial-gradient(at 52% 96%, var(--bg-mesh-3) 0px, transparent 52%);
+      background-attachment: fixed;
+      transition: background-color 380ms ease, color 320ms ease;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      color: #FFFFFF;
+      background: rgba(0, 113, 227, 0.72);
+    }
+
+    /* Optical Typography (§15) */
+    .type-display {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      font-weight: 700;
+      font-optical-sizing: auto;
+    }
+
+    .type-kpi {
+      font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .type-title {
+      font-size: 1.05rem;
+      line-height: 1.25;
+      letter-spacing: -0.014em;
+      font-weight: 600;
+    }
+
+    .type-micro {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      letter-spacing: 0.03em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Liquid Glass Surfaces (§12) */
+    .glass-chrome {
+      padding: 12px 16px 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .glass-chrome > div {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      background: var(--glass-chrome);
+      backdrop-filter: blur(var(--blur-chrome)) saturate(190%);
+      -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(190%);
+      box-shadow: var(--shadow-chrome);
+    }
+
+    .glass-chrome > div::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 4%, rgba(255,255,255,.95) 48%, transparent 96%);
+      opacity: .82;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-chrome > div > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(var(--blur-surface)) saturate(170%);
+      -webkit-backdrop-filter: blur(var(--blur-surface)) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card);
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 240ms cubic-bezier(.2,.75,.25,1), box-shadow 240ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 3%, rgba(255, 255, 255, 0.95) 48%, transparent 97%);
+      opacity: .78;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(255, 255, 255, 0.92);
+    }
+
+    html.dark .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .glass-card-strong {
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-drawer);
+    }
+
+    /* Refined PulseBI brand mark and compact runtime capsule */
+    .brand-mark {
+      position: relative;
+      isolation: isolate;
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.66);
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(145deg, #55a6ff 0%, #1677e8 48%, #6257dc 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 5px 12px rgba(33,91,186,.22), 0 1px 2px rgba(21,39,78,.12);
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 24% 0%, rgba(255,255,255,.34), transparent 54%);
+      pointer-events: none;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 4px;
+      bottom: 6px;
+      width: 18px;
+      height: 12px;
+      opacity: .22;
+      background: #fff;
+      clip-path: polygon(0 72%, 28% 72%, 43% 12%, 61% 100%, 76% 47%, 100% 47%, 100% 62%, 83% 62%, 60% 100%, 43% 42%, 34% 86%, 0 86%);
+      pointer-events: none;
+    }
+
+    .brand-mark__letters {
+      position: relative;
+      z-index: 1;
+      transform: translateX(-1px);
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 760;
+      letter-spacing: -.105em;
+      text-shadow: 0 1px 1px rgba(19,52,110,.16);
+    }
+
+    .brand-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 4px 9px 4px 7px;
+      border: 1px solid color-mix(in srgb, var(--success) 19%, var(--glass-hairline));
+      border-radius: 999px;
+      color: var(--brand-live-ink);
+      background: color-mix(in srgb, var(--success) 7%, var(--glass-surface-strong));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.56), 0 1px 3px rgba(21,39,78,.035);
+      backdrop-filter: blur(14px) saturate(155%);
+      -webkit-backdrop-filter: blur(14px) saturate(155%);
+      font-size: 10.5px;
+      line-height: 1.25;
+      letter-spacing: .005em;
+      white-space: nowrap;
+    }
+
+    .brand-status__dot {
+      position: relative;
+      width: 6px;
+      height: 6px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 13%, transparent);
+    }
+
+    .brand-status__label { font-weight: 700; }
+    .brand-status__separator {
+      width: 1px;
+      height: 10px;
+      margin: 0 1px;
+      background: currentColor;
+      opacity: .22;
+    }
+    .brand-status__detail { font-weight: 550; opacity: .82; }
+
+    .brand-status[data-state="offline"] {
+      color: var(--text-secondary);
+      border-color: var(--glass-hairline);
+      background: color-mix(in srgb, var(--text-secondary) 6%, var(--glass-surface-strong));
+    }
+
+    .brand-status[data-state="checking"] {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 18%, var(--glass-hairline));
+      background: color-mix(in srgb, var(--accent) 6%, var(--glass-surface-strong));
+    }
+
+    /* Instant pointer-down response (§1) */
+    .apple-pressable {
+      transition: transform 130ms cubic-bezier(.2,.75,.25,1), background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .apple-pressable:hover {
+      filter: brightness(1.035);
+    }
+    .apple-pressable:active {
+      transform: scale(0.975);
+      filter: brightness(.98);
+      transition-duration: 80ms;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 58%, transparent);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+
+    input:not([type="range"]):focus-visible, textarea:focus-visible {
+      border-color: var(--accent) !important;
+    }
+
+    .segmented-track {
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 2px 8px rgba(20,30,50,.035);
+    }
+
+    /* Segmented control with spring pill */
+    .segmented-track {
+      position: relative;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.14);
+      border: 1px solid var(--glass-hairline);
+    }
+
+    .segmented-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--glass-surface-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      will-change: transform, width;
+      pointer-events: none;
+    }
+
+    .segmented-btn {
+      position: relative;
+      z-index: 1;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.008em;
+      color: var(--text-secondary);
+      transition: color 180ms ease;
+      white-space: nowrap;
+    }
+    .segmented-btn[aria-selected="true"] {
+      color: var(--text-primary);
+    }
+
+    /* Custom tactile sliders */
+    input[type="range"].apple-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.24);
+      outline: none;
+    }
+    input[type="range"].apple-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      cursor: grab;
+      transition: transform 100ms ease-out;
+    }
+    input[type="range"].apple-slider::-webkit-slider-thumb:active {
+      transform: scale(1.14);
+      cursor: grabbing;
+    }
+
+    /* Trace Drawer (§2, §3, §5, §6, §9) */
+    #trace-scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      z-index: 50;
+    }
+    #trace-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #trace-drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(460px, calc(100vw - 24px));
+      border-radius: 26px;
+      z-index: 60;
+      transform: translate3d(115%, 0, 0);
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .view-panel {
+      display: none;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Accessibility & Reduced Motion (§14) */
+    @media (prefers-reduced-motion: reduce) {
+      .apple-pressable:active { transform: none; }
+      .glass-card, .apple-pressable { transition: none !important; }
+      .glass-card:hover { transform: none; }
+      #trace-drawer { transition: opacity 180ms ease; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-chrome, .glass-card, .glass-card-strong {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--bg-canvas) !important;
+      }
+      .glass-chrome > div { background: var(--bg-canvas) !important; }
+      .segmented-track { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      .brand-status { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    }
+    @media (prefers-contrast: more) {
+      .glass-card, .glass-chrome {
+        border-width: 1.5px;
+        border-color: var(--text-tertiary);
+      }
+      .glass-chrome > div {
+        background: var(--bg-canvas);
+        border-width: 1.5px;
+        border-color: var(--text-tertiary);
+      }
+      .brand-status { border-color: var(--text-secondary); }
+    }
+    @media (max-width: 640px) {
+      .glass-chrome { padding: 8px 10px 0; }
+      .glass-chrome > div { border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Translucent Navigation Chrome (§12) -->
+  <header class="glass-chrome sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-mark__letters">PB</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold tracking-tight text-base" style="letter-spacing: -.035em;">PulseBI</span>
+            <span id="runtime-badge" class="brand-status" data-state="checking" role="status" aria-live="polite">
+              <span class="brand-status__dot" aria-hidden="true"></span>
+              <span class="brand-status__label" id="runtime-status-label">Checking</span>
+              <span class="brand-status__separator" aria-hidden="true"></span>
+              <span class="brand-status__detail" id="runtime-status-detail">FastAPI · SQLite</span>
+            </span>
+          </div>
+          <p class="text-xs" style="color: var(--text-tertiary);">AI Data Analyst &amp; Business Intelligence Agent</p>
+        </div>
+      </div>
+
+      <!-- Spring-Driven Segmented Navigation -->
+      <nav aria-label="Primary sections" class="segmented-track overflow-x-auto max-w-full" id="nav-segmented">
+        <div class="segmented-pill" id="nav-pill"></div>
+        <button class="segmented-btn apple-pressable" data-view="overview" aria-selected="true">Overview</button>
+        <button class="segmented-btn apple-pressable" data-view="analyst" aria-selected="false">AI Analyst</button>
+        <button class="segmented-btn apple-pressable" data-view="simulator" aria-selected="false">What-If Studio</button>
+        <button class="segmented-btn apple-pressable" data-view="quality" aria-selected="false">Data &amp; SQL</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="open-trace-top" class="apple-pressable text-xs font-semibold px-3.5 py-2 rounded-full border"
+                style="background: var(--glass-surface); border-color: var(--glass-hairline); color: var(--text-primary);">
+          Trace Drawer
+        </button>
+        <button id="theme-toggle" class="apple-pressable w-9 h-9 rounded-full flex items-center justify-center border"
+                style="background: var(--glass-surface); border-color: var(--glass-hairline);"
+                aria-label="Toggle dark mode" title="Toggle Light / Dark Glass">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== VIEW 1: EXECUTIVE OVERVIEW ==================== -->
+    <section id="view-overview" class="view-panel active space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="type-micro mb-1" style="color: var(--accent);">E-Commerce Intelligence • Nov 2025 – Oct 2026</p>
+          <h1 class="type-display">Executive Revenue &amp; Operations</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="cta-investigate-drop" class="apple-pressable px-4 py-2.5 rounded-full text-sm font-semibold text-white shadow-sm"
+                  style="background: var(--accent);">
+            Why did revenue decline last month?
+          </button>
+          <button id="cta-open-simulator" class="apple-pressable px-4 py-2.5 rounded-full text-sm font-semibold border"
+                  style="background: var(--glass-surface); border-color: var(--glass-hairline);">
+            Open What-If Recovery
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-grid"></div>
+
+      <!-- Executive Diagnostic Callout Banner -->
+      <div class="glass-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4" id="anomaly-banner">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  style="background: var(--danger-soft); color: var(--danger);">
+              MoM Revenue Alert
+            </span>
+            <span class="text-xs font-medium" style="color: var(--text-tertiary);" id="anomaly-period">2026-09 → 2026-10</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold" id="anomaly-headline"></p>
+          <p class="text-xs sm:text-sm" style="color: var(--text-secondary);" id="anomaly-subtext"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="banner-run-root-cause" class="apple-pressable px-4 py-2 rounded-full text-xs font-semibold text-white"
+                  style="background: var(--text-primary); color: var(--bg-canvas);">
+            Run 4-Step Diagnosis
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Core Dashboard Charts (2x2 Grid) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="type-title">Monthly Revenue &amp; Gross Profit</h2>
+              <p class="text-xs" style="color: var(--text-tertiary);">Completed orders across trailing 12 months (USD)</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">12 Months</span>
+          </div>
+          <div class="relative h-64"><canvas id="chart-monthly"></canvas></div>
+        </div>
+
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="type-title">Revenue by Category</h2>
+              <p class="text-xs" style="color: var(--text-tertiary);">Share of completed-order revenue across 5 retail categories</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">5 Categories</span>
+          </div>
+          <div class="relative h-64"><canvas id="chart-category"></canvas></div>
+        </div>
+
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="type-title">Top 6 Products by Revenue</h2>
+              <p class="text-xs" style="color: var(--text-tertiary);">Highest-grossing SKUs verified from order_items</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--success-soft); color: var(--success);">Top SKUs</span>
+          </div>
+          <div class="relative h-64"><canvas id="chart-products"></canvas></div>
+        </div>
+
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="type-title">Customer &amp; Order Volume Trend</h2>
+              <p class="text-xs" style="color: var(--text-tertiary);">Monthly completed orders vs. unique active buyers</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--warning-soft); color: var(--warning);">Activity</span>
+          </div>
+          <div class="relative h-64"><canvas id="chart-customers"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: AI DATA ANALYST ==================== -->
+    <section id="view-analyst" class="view-panel space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <p class="type-micro mb-1" style="color: var(--accent);">Controlled Tool Calling • Numerical Grounding Verifier</p>
+          <h1 class="type-display">AI Business Intelligence Analyst</h1>
+        </div>
+        <div class="text-xs font-medium px-3 py-1.5 rounded-full border self-start md:self-auto"
+             style="background: var(--glass-surface); border-color: var(--glass-hairline); color: var(--text-secondary);"
+             id="llm-status-pill">
+          Grounded Analytical Engine
+        </div>
+      </div>
+
+      <!-- Prompt Composer -->
+      <div class="glass-card p-4 sm:p-5 space-y-4">
+        <form id="analyst-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="analyst-input" type="text" autocomplete="off"
+                 placeholder="Ask anything about revenue, products, categories, inactive customers, or request a chart..."
+                 class="flex-1 px-4 py-3 rounded-2xl text-sm border outline-none transition"
+                 style="background: var(--glass-surface-strong); border-color: var(--glass-hairline); color: var(--text-primary);" />
+          <button type="submit" id="analyst-submit"
+                  class="apple-pressable px-6 py-3 rounded-2xl text-sm font-semibold text-white shrink-0"
+                  style="background: var(--accent);">
+            Analyze
+          </button>
+        </form>
+
+        <!-- Suggested Scenario Chips -->
+        <div class="flex flex-wrap gap-2" id="prompt-chips">
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);"
+                  data-q="Why did revenue decline last month?">
+            Why did revenue decline last month?
+          </button>
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);"
+                  data-q="What were the top 5 products by revenue?">
+            Top 5 products by revenue
+          </button>
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);"
+                  data-q="Show me monthly revenue as a chart.">
+            Show monthly revenue as a chart
+          </button>
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);"
+                  data-q="Which customers have not purchased recently?">
+            Inactive customers (60+ days)
+          </button>
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);"
+                  data-q="Which category generated the most revenue?">
+            Top revenue category
+          </button>
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);"
+                  data-q="Show low-performing products">
+            Low-performing products
+          </button>
+          <button type="button" class="prompt-chip apple-pressable text-xs font-medium px-3 py-1.5 rounded-full border"
+                  style="background: var(--danger-soft); border-color: transparent; color: var(--danger);"
+                  data-q="What is the weather in Tokyo today?">
+            Test Unsupported Query
+          </button>
+        </div>
+      </div>
+
+      <!-- Conversation Thread -->
+      <div id="analyst-thread" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: WHAT-IF RECOVERY STUDIO (UNIQUE) ==================== -->
+    <section id="view-simulator" class="view-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="type-micro mb-1" style="color: var(--accent);">Executive Decision Sandbox • Real SQLite Baseline</p>
+          <h1 class="type-display">What-If Revenue Recovery Studio</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="sim-preset apple-pressable px-3.5 py-2 rounded-full text-xs font-semibold border"
+                  style="background: var(--glass-surface); border-color: var(--glass-hairline);"
+                  data-aov="4" data-vol="8" data-win="10" data-disc="2">Conservative</button>
+          <button class="sim-preset apple-pressable px-3.5 py-2 rounded-full text-xs font-semibold text-white"
+                  style="background: var(--accent);"
+                  data-aov="12" data-vol="25" data-win="25" data-disc="6">Balanced Recovery</button>
+          <button class="sim-preset apple-pressable px-3.5 py-2 rounded-full text-xs font-semibold border"
+                  style="background: var(--glass-surface); border-color: var(--glass-hairline);"
+                  data-aov="20" data-vol="40" data-win="40" data-disc="8">Aggressive Win-Back</button>
+          <button class="sim-preset apple-pressable px-3.5 py-2 rounded-full text-xs font-semibold border"
+                  style="background: var(--glass-surface); border-color: var(--glass-hairline);"
+                  data-aov="0" data-vol="0" data-win="0" data-disc="0">Reset Baseline</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Tactile Levers -->
+        <div class="lg:col-span-5 glass-card p-6 space-y-5">
+          <h2 class="type-title">Recovery Levers (vs. Oct 2026 Baseline)</h2>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="sl-vol" class="font-medium">Order Volume Lift</label>
+              <span id="val-vol" class="font-bold tabular-nums" style="color: var(--accent);">+25%</span>
+            </div>
+            <input id="sl-vol" type="range" min="-20" max="60" step="1" value="25" class="apple-slider" />
+            <p class="text-xs" style="color: var(--text-tertiary);">Recover Electronics &amp; Fitness checkout volume</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="sl-aov" class="font-medium">Average Order Value (AOV) Lift</label>
+              <span id="val-aov" class="font-bold tabular-nums" style="color: var(--accent);">+12%</span>
+            </div>
+            <input id="sl-aov" type="range" min="-15" max="40" step="1" value="12" class="apple-slider" />
+            <p class="text-xs" style="color: var(--text-tertiary);">Bundle cross-sells &amp; multi-item cart incentives</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="sl-win" class="font-medium">Inactive Customer Win-Back</label>
+              <span id="val-win" class="font-bold tabular-nums" style="color: var(--success);">25%</span>
+            </div>
+            <input id="sl-win" type="range" min="0" max="80" step="1" value="25" class="apple-slider" />
+            <p class="text-xs" style="color: var(--text-tertiary);" id="winback-hint">Target 119 inactive accounts (60+ days)</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <label for="sl-disc" class="font-medium">Discount Rate Reduction</label>
+              <span id="val-disc" class="font-bold tabular-nums" style="color: var(--success);">-6 pp</span>
+            </div>
+            <input id="sl-disc" type="range" min="0" max="12" step="0.5" value="6" class="apple-slider" />
+            <p class="text-xs" style="color: var(--text-tertiary);">Pull average discount back toward Sep 2026 levels (~6%)</p>
+          </div>
+        </div>
+
+        <!-- Live Spring-Animated Simulation Output -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card p-5">
+              <p class="type-micro mb-1" style="color: var(--text-tertiary);">Projected Revenue</p>
+              <p class="type-kpi" id="sim-proj-rev">$0</p>
+              <p class="text-xs font-semibold mt-1" id="sim-rev-delta" style="color: var(--success);">+$0</p>
+            </div>
+            <div class="glass-card p-5">
+              <p class="type-micro mb-1" style="color: var(--text-tertiary);">Incremental Profit</p>
+              <p class="type-kpi" id="sim-inc-profit">+$0</p>
+              <p class="text-xs font-medium mt-1" id="sim-proj-aov" style="color: var(--text-secondary);">Projected AOV: $0</p>
+            </div>
+            <div class="glass-card p-5">
+              <p class="type-micro mb-1" style="color: var(--text-tertiary);">Sep Gap Recovered</p>
+              <p class="type-kpi" id="sim-gap-pct">0%</p>
+              <p class="text-xs font-medium mt-1" id="sim-orders-out" style="color: var(--text-secondary);">0 projected orders</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="type-title">Baseline vs. Projected Recovery vs. Prior Peak</h2>
+                <p class="text-xs" style="color: var(--text-tertiary);">Live comparison grounded in Oct 2026 &amp; Sep 2026 SQLite actuals</p>
+              </div>
+            </div>
+            <div class="relative h-64"><canvas id="chart-simulator"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: DATA QUALITY & SQL GUARDRAIL ==================== -->
+    <section id="view-quality" class="view-panel space-y-6">
+      <div>
+        <p class="type-micro mb-1" style="color: var(--accent);">ETL Audit Telemetry &amp; Read-Only SQL Sandbox</p>
+        <h1 class="type-display">Data Pipeline Quality &amp; Tables</h1>
+      </div>
+
+      <!-- ETL Audit Summary -->
+      <div class="glass-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="type-title">ETL Cleaning &amp; Quarantine Audit</h2>
+            <p class="text-xs" style="color: var(--text-tertiary);">Every raw CSV row is validated, deduplicated, normalized, and audited before SQLite ingestion</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background: var(--success-soft); color: var(--success);" id="etl-summary-pill">
+            Clean Load
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b text-xs uppercase" style="border-color: var(--glass-hairline); color: var(--text-tertiary);">
+                <th class="py-2.5 pr-4">Table</th>
+                <th class="py-2.5 px-3 text-right">Raw</th>
+                <th class="py-2.5 px-3 text-right">Clean</th>
+                <th class="py-2.5 px-3 text-right">Dupes Removed</th>
+                <th class="py-2.5 px-3 text-right">Nulls Imputed</th>
+                <th class="py-2.5 px-3 text-right">Quarantined</th>
+                <th class="py-2.5 pl-4">Transformation Notes</th>
+              </tr>
+            </thead>
+            <tbody id="etl-table-body" class="divide-y tabular-nums" style="border-color: var(--glass-hairline);"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Two-column: Top Customers & SQL Guardrail Tester -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card p-5 space-y-3">
+          <h2 class="type-title">Top Customers by Lifetime Spend</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b text-xs uppercase" style="border-color: var(--glass-hairline); color: var(--text-tertiary);">
+                  <th class="py-2 pr-3">Customer</th>
+                  <th class="py-2 px-2">Region</th>
+                  <th class="py-2 px-2 text-right">Orders</th>
+                  <th class="py-2 pl-2 text-right">Total Spent</th>
+                </tr>
+              </thead>
+              <tbody id="top-customers-body" class="divide-y tabular-nums" style="border-color: var(--glass-hairline);"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="type-title">Read-Only SQL Guardrail Tester</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">SELECT Only</span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary);">Verify that analytical SELECT queries run safely while destructive SQL statements are blocked.</p>
+          <textarea id="sql-editor" rows="3"
+                    class="w-full p-3 rounded-2xl font-mono text-xs border outline-none"
+                    style="background: var(--glass-surface-strong); border-color: var(--glass-hairline); color: var(--text-primary);">SELECT category, COUNT(*) AS products, ROUND(AVG(unit_price), 2) AS avg_price FROM products GROUP BY category;</textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-run-sql" class="apple-pressable px-4 py-2 rounded-full text-xs font-semibold text-white" style="background: var(--accent);">
+              Run Guarded Query
+            </button>
+            <button id="btn-test-injection" class="apple-pressable px-4 py-2 rounded-full text-xs font-semibold"
+                    style="background: var(--danger-soft); color: var(--danger);">
+              Test DROP TABLE Block
+            </button>
+          </div>
+          <pre id="sql-output" class="p-3 rounded-2xl text-xs font-mono overflow-x-auto max-h-48 border"
+               style="background: var(--glass-surface-strong); border-color: var(--glass-hairline); color: var(--text-secondary);">Ready. Click "Run Guarded Query" or test the write-protection guardrail.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SWIPEABLE GLASS-BOX TRACE DRAWER (§2, §3, §5, §6, §9) ==================== -->
+  <div id="trace-scrim"></div>
+  <aside id="trace-drawer" class="glass-card-strong" aria-label="Glass-Box Agent Execution Trace">
+    <div id="trace-drag-bar" class="px-5 py-4 border-b flex items-center justify-between cursor-grab active:cursor-grabbing"
+         style="border-color: var(--glass-hairline);">
+      <div>
+        <p class="type-micro" style="color: var(--accent);">Glass-Box Verifiability</p>
+        <h2 class="type-title">Agent Execution Trace</h2>
+      </div>
+      <button id="close-trace-btn" class="apple-pressable w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+              style="background: rgba(120,120,128,0.16);" aria-label="Close trace drawer">✕</button>
+    </div>
+    <div class="p-5 overflow-y-auto flex-1 space-y-4" id="trace-drawer-body">
+      <p class="text-sm" style="color: var(--text-secondary);">
+        Ask any question in the AI Analyst tab to inspect every controlled tool invocation, execution latency, and Numerical Grounding Verifier score. You can also drag this drawer horizontally to dismiss with Apple momentum physics.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED SQLITE SNAPSHOT & RUNTIME MODE
+    // =========================================================================
+    const EMBEDDED_BUNDLE = {"dashboard":{"kpis":{"total_revenue":519045.25,"total_profit":301490.25,"gross_margin_pct":58.09,"total_orders":1685,"active_customers":257,"average_order_value":308.04,"total_units_sold":3920,"avg_discount_pct":7.21,"latest_month":"2026-10","previous_month":"2026-09","mom_revenue_change_pct":-56.58,"total_customers":260,"repeat_rate_pct":95.33,"inactive_customers_count":119},"charts":{"monthly_revenue":{"chart_id":"monthly_revenue","title":"Monthly Revenue & Gross Profit","subtitle":"Completed orders across the trailing 12 months (USD)","chart_kind":"line","labels":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"datasets":[{"label":"Revenue ($)","data":[39348.83,49359.51,39365.84,38041.79,40030.12,40378.08,43217.73,50333.38,47793.21,50075.32,56546.46,24554.98],"color":"#0071E3"},{"label":"Gross Profit ($)","data":[22982.83,28039.51,23347.84,22315.79,23436.12,23663.08,25420.73,29160.38,27561.21,29014.32,32815.46,13732.98],"color":"#34C759"}],"unit":"USD","source_metric":"get_sales_metrics.monthly_revenue"},"revenue_by_category":{"chart_id":"revenue_by_category","title":"Revenue by Product Category","subtitle":"Total completed-order revenue by retail category","chart_kind":"bar","labels":["Electronics","Fitness","Home & Living","Apparel","Beauty & Care"],"datasets":[{"label":"Revenue ($)","data":[204104.08,101780.01,96512.52,86540.92,30107.72],"color":"#5E5CE6"}],"unit":"USD","source_metric":"get_sales_metrics.revenue_by_category"},"top_products":{"chart_id":"top_products","title":"Top 6 Products by Revenue","subtitle":"Highest-grossing SKUs across completed orders","chart_kind":"horizontal_bar","labels":["Aero ANC Headphones","Adjustable Dumbbell Pair","HEPA Air Purifier Mini","All-Weather Commuter Jacket","Studio 4K Webcam","Mechanical Tactile Keyboard"],"datasets":[{"label":"Revenue ($)","data":[101272.5,58717.61,49327.56,39734.14,37979.75,32690.1],"color":"#0071E3"}],"unit":"USD","source_metric":"get_product_metrics.highest_revenue_products"},"customer_sales_trend":{"chart_id":"customer_sales_trend","title":"Active Customers & Order Volume Trend","subtitle":"Monthly unique purchasing customers vs completed orders","chart_kind":"bar_line","labels":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"datasets":[{"label":"Completed Orders","data":[124,160,121,118,132,144,144,149,151,159,166,117],"color":"#0071E3"},{"label":"Active Customers","data":[100,104,100,92,106,103,109,106,98,94,106,83],"color":"#FF9F0A"}],"unit":"count","source_metric":"get_sales_metrics.monthly_revenue"}},"customers":{"reference_date":"2026-10-28","inactive_threshold_days":60,"cutoff_date":"2026-08-29","summary":{"total_customers":260,"purchasing_customers":257,"new_customers_latest_month":0,"repeat_customers":245,"one_time_customers":12,"inactive_customers_count":119,"repeat_rate_pct":95.33},"top_customers":[{"customer_id":"CUST-0004","name":"Daniel Hayes","region":"North America","segment":"Consumer","order_count":20,"total_spent":8678.52,"last_order_date":"2026-10-13"},{"customer_id":"CUST-0016","name":"Zara Thompson","region":"Europe","segment":"Consumer","order_count":22,"total_spent":8402.36,"last_order_date":"2026-09-11"},{"customer_id":"CUST-0011","name":"Hannah Kim","region":"Europe","segment":"Pro","order_count":21,"total_spent":7472.1,"last_order_date":"2026-10-11"},{"customer_id":"CUST-0012","name":"Elena Alvarez","region":"North America","segment":"Enterprise","order_count":25,"total_spent":7445.88,"last_order_date":"2026-09-24"},{"customer_id":"CUST-0026","name":"Rohan Okafor","region":"Europe","segment":"Consumer","order_count":25,"total_spent":7283.85,"last_order_date":"2026-10-10"},{"customer_id":"CUST-0034","name":"Aarav Kowalski","region":"Latin America","segment":"Pro","order_count":21,"total_spent":6950.01,"last_order_date":"2026-10-26"},{"customer_id":"CUST-0035","name":"Zara Chen","region":"North America","segment":"Consumer","order_count":24,"total_spent":6606.37,"last_order_date":"2026-10-27"},{"customer_id":"CUST-0029","name":"Emma Thompson","region":"Europe","segment":"Enterprise","order_count":20,"total_spent":6196.01,"last_order_date":"2026-10-11"},{"customer_id":"CUST-0022","name":"Kavya Brooks","region":"Asia-Pacific","segment":"Consumer","order_count":19,"total_spent":6142.97,"last_order_date":"2026-09-26"},{"customer_id":"CUST-0007","name":"Oliver Brooks","region":"North America","segment":"Enterprise","order_count":17,"total_spent":6083.92,"last_order_date":"2026-09-13"}],"inactive_customers":[{"customer_id":"CUST-0019","name":"Rohan Brooks","region":"North America","segment":"Enterprise","order_count":11,"total_spent":4014.4,"last_order_date":"2026-08-26","days_since_last_order":63},{"customer_id":"CUST-0031","name":"Tessa Reddy","region":"Asia-Pacific","segment":"Consumer","order_count":12,"total_spent":3901.92,"last_order_date":"2026-08-01","days_since_last_order":88},{"customer_id":"CUST-0248","name":"Maya Reddy","region":"Latin America","segment":"Consumer","order_count":10,"total_spent":3898.18,"last_order_date":"2026-07-26","days_since_last_order":94},{"customer_id":"CUST-0260","name":"Aarav Brooks","region":"Asia-Pacific","segment":"Consumer","order_count":7,"total_spent":3566.82,"last_order_date":"2026-07-17","days_since_last_order":103},{"customer_id":"CUST-0181","name":"Noah Brooks","region":"Asia-Pacific","segment":"Consumer","order_count":7,"total_spent":3345.82,"last_order_date":"2026-06-01","days_since_last_order":149},{"customer_id":"CUST-0211","name":"Oliver Reyes","region":"Asia-Pacific","segment":"Pro","order_count":7,"total_spent":3329.5,"last_order_date":"2026-05-16","days_since_last_order":165},{"customer_id":"CUST-0250","name":"Meera Gupta","region":"North America","segment":"Pro","order_count":8,"total_spent":3172.62,"last_order_date":"2026-07-21","days_since_last_order":99},{"customer_id":"CUST-0209","name":"Clara Sullivan","region":"Asia-Pacific","segment":"Enterprise","order_count":8,"total_spent":3054.68,"last_order_date":"2026-03-10","days_since_last_order":232},{"customer_id":"CUST-0244","name":"Chloe Brooks","region":"Europe","segment":"Pro","order_count":9,"total_spent":2969.89,"last_order_date":"2026-07-05","days_since_last_order":115},{"customer_id":"CUST-0100","name":"Rohan Thompson","region":"Europe","segment":"Consumer","order_count":6,"total_spent":2964.75,"last_order_date":"2026-05-14","days_since_last_order":167},{"customer_id":"CUST-0174","name":"Ananya Morales","region":"Europe","segment":"Consumer","order_count":5,"total_spent":2837.11,"last_order_date":"2026-07-28","days_since_last_order":92},{"customer_id":"CUST-0212","name":"Elena Singh","region":"Europe","segment":"Consumer","order_count":9,"total_spent":2786.09,"last_order_date":"2026-07-09","days_since_last_order":111},{"customer_id":"CUST-0205","name":"Lucas Bennett","region":"North America","segment":"Pro","order_count":9,"total_spent":2751.7,"last_order_date":"2026-07-04","days_since_last_order":116},{"customer_id":"CUST-0223","name":"Sana Thompson","region":"North America","segment":"Consumer","order_count":7,"total_spent":2712.93,"last_order_date":"2026-07-12","days_since_last_order":108},{"customer_id":"CUST-0245","name":"Sophia Alvarez","region":"Europe","segment":"Consumer","order_count":6,"total_spent":2650.22,"last_order_date":"2026-07-06","days_since_last_order":114},{"customer_id":"CUST-0247","name":"Clara Reddy","region":"Europe","segment":"Consumer","order_count":9,"total_spent":2641.18,"last_order_date":"2026-07-24","days_since_last_order":96},{"customer_id":"CUST-0015","name":"Clara Martinez","region":"Europe","segment":"Consumer","order_count":10,"total_spent":2580.96,"last_order_date":"2026-08-13","days_since_last_order":76},{"customer_id":"CUST-0215","name":"Emma Singh","region":"North America","segment":"Pro","order_count":8,"total_spent":2517.18,"last_order_date":"2026-07-18","days_since_last_order":102},{"customer_id":"CUST-0255","name":"Rohan Brooks","region":"North America","segment":"Consumer","order_count":8,"total_spent":2505.49,"last_order_date":"2026-06-19","days_since_last_order":131},{"customer_id":"CUST-0129","name":"Hannah Gupta","region":"North America","segment":"Consumer","order_count":7,"total_spent":2501.2,"last_order_date":"2026-08-10","days_since_last_order":79}]},"products":{"total_products":24,"category_filter":null,"highest_revenue_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","unit_price":299.0,"unit_cost":128.0,"units_sold":365,"revenue":101272.5,"profit":54552.5,"order_count":230,"margin_pct":53.87},{"product_id":"PRD-121","name":"Adjustable Dumbbell Pair","category":"Fitness","unit_price":289.0,"unit_cost":134.0,"units_sold":219,"revenue":58717.61,"profit":29371.61,"order_count":141,"margin_pct":50.02},{"product_id":"PRD-108","name":"HEPA Air Purifier Mini","category":"Home & Living","unit_price":219.0,"unit_cost":92.0,"units_sold":242,"revenue":49327.56,"profit":27063.56,"order_count":151,"margin_pct":54.86},{"product_id":"PRD-112","name":"All-Weather Commuter Jacket","category":"Apparel","unit_price":225.0,"unit_cost":88.0,"units_sold":191,"revenue":39734.14,"profit":22926.14,"order_count":126,"margin_pct":57.7},{"product_id":"PRD-102","name":"Studio 4K Webcam","category":"Electronics","unit_price":189.0,"unit_cost":74.0,"units_sold":216,"revenue":37979.75,"profit":21995.75,"order_count":144,"margin_pct":57.91},{"product_id":"PRD-104","name":"Mechanical Tactile Keyboard","category":"Electronics","unit_price":159.0,"unit_cost":62.0,"units_sold":222,"revenue":32690.1,"profit":18926.1,"order_count":135,"margin_pct":57.9}],"top_selling_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","unit_price":299.0,"unit_cost":128.0,"units_sold":365,"revenue":101272.5,"profit":54552.5,"order_count":230,"margin_pct":53.87},{"product_id":"PRD-103","name":"MagCharge Pro Dock","category":"Electronics","unit_price":119.0,"unit_cost":42.0,"units_sold":266,"revenue":29483.22,"profit":18311.22,"order_count":160,"margin_pct":62.11},{"product_id":"PRD-114","name":"Organic Cotton Crew Tee","category":"Apparel","unit_price":38.0,"unit_cost":11.0,"units_sold":264,"revenue":9279.4,"profit":6375.4,"order_count":179,"margin_pct":68.7},{"product_id":"PRD-108","name":"HEPA Air Purifier Mini","category":"Home & Living","unit_price":219.0,"unit_cost":92.0,"units_sold":242,"revenue":49327.56,"profit":27063.56,"order_count":151,"margin_pct":54.86},{"product_id":"PRD-111","name":"Merino Tech Hoodie","category":"Apparel","unit_price":138.0,"unit_cost":49.0,"units_sold":224,"revenue":28553.71,"profit":17577.71,"order_count":149,"margin_pct":61.56},{"product_id":"PRD-104","name":"Mechanical Tactile Keyboard","category":"Electronics","unit_price":159.0,"unit_cost":62.0,"units_sold":222,"revenue":32690.1,"profit":18926.1,"order_count":135,"margin_pct":57.9}],"low_performing_products":[{"product_id":"PRD-115","name":"Performance Merino Socks","category":"Apparel","unit_price":24.0,"unit_cost":7.0,"units_sold":58,"revenue":1292.17,"profit":886.17,"order_count":30,"margin_pct":68.58},{"product_id":"PRD-124","name":"Silicone Resistance Bands","category":"Fitness","unit_price":29.0,"unit_cost":8.0,"units_sold":55,"revenue":1481.19,"profit":1041.19,"order_count":35,"margin_pct":70.29},{"product_id":"PRD-119","name":"Cedarwood Beard & Face Oil","category":"Beauty & Care","unit_price":36.0,"unit_cost":10.0,"units_sold":46,"revenue":1545.56,"profit":1085.56,"order_count":30,"margin_pct":70.24},{"product_id":"PRD-110","name":"Acoustic Felt Desk Mat","category":"Home & Living","unit_price":44.0,"unit_cost":14.0,"units_sold":47,"revenue":1929.71,"profit":1271.71,"order_count":32,"margin_pct":65.9},{"product_id":"PRD-118","name":"Mineral SPF 50 Fluid","category":"Beauty & Care","unit_price":42.0,"unit_cost":12.0,"units_sold":122,"revenue":4718.35,"profit":3254.35,"order_count":87,"margin_pct":68.97},{"product_id":"PRD-114","name":"Organic Cotton Crew Tee","category":"Apparel","unit_price":38.0,"unit_cost":11.0,"units_sold":264,"revenue":9279.4,"profit":6375.4,"order_count":179,"margin_pct":68.7}]},"diagnosis":{"baseline_month":"2026-09","target_month":"2026-10","baseline":{"month":"2026-09","revenue":56546.46,"profit":32815.46,"orders":166,"customers":106,"units":394,"aov":340.64,"avg_discount_pct":6.03,"cancelled_or_refunded":8,"cancellation_rate_pct":4.6},"target":{"month":"2026-10","revenue":24554.98,"profit":13732.98,"orders":117,"customers":83,"units":223,"aov":209.87,"avg_discount_pct":13.89,"cancelled_or_refunded":17,"cancellation_rate_pct":12.69},"deltas":{"revenue_delta":-31991.48,"revenue_delta_pct":-56.58,"orders_delta":-49,"orders_delta_pct":-29.52,"aov_delta":-130.77,"aov_delta_pct":-38.39,"discount_delta_pp":7.86,"cancellation_rate_delta_pp":8.09,"volume_effect_usd":-16691.36,"aov_effect_usd":-15300.09},"customer_activity":{"prev_repeat_orders":165,"curr_repeat_orders":117,"repeat_orders_delta":-48,"prev_new_orders":1,"curr_new_orders":0,"new_orders_delta":-1},"category_deltas":[{"category":"Electronics","prev_revenue":22988.01,"curr_revenue":6274.58,"revenue_delta":-16713.43,"revenue_delta_pct":-72.7,"prev_orders":72,"curr_orders":25},{"category":"Fitness","prev_revenue":11418.04,"curr_revenue":4194.42,"revenue_delta":-7223.62,"revenue_delta_pct":-63.26,"prev_orders":40,"curr_orders":25},{"category":"Home & Living","prev_revenue":10910.18,"curr_revenue":5798.28,"revenue_delta":-5111.9,"revenue_delta_pct":-46.85,"prev_orders":54,"curr_orders":37},{"category":"Apparel","prev_revenue":8191.7,"curr_revenue":5375.91,"revenue_delta":-2815.79,"revenue_delta_pct":-34.37,"prev_orders":47,"curr_orders":38},{"category":"Beauty & Care","prev_revenue":3038.53,"curr_revenue":2911.79,"revenue_delta":-126.74,"revenue_delta_pct":-4.17,"prev_orders":37,"curr_orders":35}],"top_declining_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","prev_revenue":13915.18,"curr_revenue":4377.07,"revenue_delta":-9538.11},{"product_id":"PRD-121","name":"Adjustable Dumbbell Pair","category":"Fitness","prev_revenue":6493.53,"curr_revenue":1475.92,"revenue_delta":-5017.61},{"product_id":"PRD-102","name":"Studio 4K Webcam","category":"Electronics","prev_revenue":2483.09,"curr_revenue":167.27,"revenue_delta":-2315.82},{"product_id":"PRD-104","name":"Mechanical Tactile Keyboard","category":"Electronics","prev_revenue":3046.29,"curr_revenue":816.77,"revenue_delta":-2229.52},{"product_id":"PRD-103","name":"MagCharge Pro Dock","category":"Electronics","prev_revenue":2876.22,"curr_revenue":839.07,"revenue_delta":-2037.15}]},"data_quality":{"tables":[{"id":1,"run_timestamp":"2026-11-25T15:22:57.253235+00:00","table_name":"customers","raw_rows":262,"clean_rows":260,"duplicates_removed":2,"nulls_imputed":4,"quarantined_rows":0,"notes":"Trimmed names/regions, normalized casing, imputed missing emails & regions."},{"id":2,"run_timestamp":"2026-11-25T15:22:57.253235+00:00","table_name":"products","raw_rows":25,"clean_rows":24,"duplicates_removed":1,"nulls_imputed":0,"quarantined_rows":0,"notes":"Deduplicated SKUs, normalized category names, validated positive unit price & cost."},{"id":3,"run_timestamp":"2026-11-25T15:22:57.253235+00:00","table_name":"orders","raw_rows":1806,"clean_rows":1804,"duplicates_removed":1,"nulls_imputed":0,"quarantined_rows":1,"notes":"Normalized mixed dates to ISO, standardized order status, quarantined missing-customer rows."},{"id":4,"run_timestamp":"2026-11-25T15:22:57.253235+00:00","table_name":"order_items","raw_rows":2859,"clean_rows":2857,"duplicates_removed":1,"nulls_imputed":1,"quarantined_rows":1,"notes":"Recomputed missing line_revenue, quarantined negative quantities, enriched line_cost & line_profit."}],"summary":{"total_raw_rows":4952,"total_clean_rows":4945,"total_duplicates_removed":5,"total_nulls_imputed":5,"total_quarantined_rows":2}},"llm":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback"}},"qa_cache":{"What were the top 5 products by revenue?":{"question":"What were the top 5 products by revenue?","supported":true,"intent":"product_performance","answer":"The top 5 products by revenue are: #1 Aero ANC Headphones ($101,272.50, 365 units); #2 Adjustable Dumbbell Pair ($58,717.61, 219 units); #3 HEPA Air Purifier Mini ($49,327.56, 242 units); #4 All-Weather Commuter Jacket ($39,734.14, 191 units); #5 Studio 4K Webcam ($37,979.75, 216 units).","insights":["Revenue Leader: Aero ANC Headphones (Electronics) generated $101,272.50 with a 53.87% gross margin.","Highest Unit Volume: Aero ANC Headphones led with 365 units sold.","Lowest Performer: Performance Merino Socks generated $1,292.17."],"data":{"products":{"total_products":24,"category_filter":null,"highest_revenue_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","unit_price":299.0,"unit_cost":128.0,"units_sold":365,"revenue":101272.5,"profit":54552.5,"order_count":230,"margin_pct":53.87},{"product_id":"PRD-121","name":"Adjustable Dumbbell Pair","category":"Fitness","unit_price":289.0,"unit_cost":134.0,"units_sold":219,"revenue":58717.61,"profit":29371.61,"order_count":141,"margin_pct":50.02},{"product_id":"PRD-108","name":"HEPA Air Purifier Mini","category":"Home & Living","unit_price":219.0,"unit_cost":92.0,"units_sold":242,"revenue":49327.56,"profit":27063.56,"order_count":151,"margin_pct":54.86},{"product_id":"PRD-112","name":"All-Weather Commuter Jacket","category":"Apparel","unit_price":225.0,"unit_cost":88.0,"units_sold":191,"revenue":39734.14,"profit":22926.14,"order_count":126,"margin_pct":57.7},{"product_id":"PRD-102","name":"Studio 4K Webcam","category":"Electronics","unit_price":189.0,"unit_cost":74.0,"units_sold":216,"revenue":37979.75,"profit":21995.75,"order_count":144,"margin_pct":57.91}],"top_selling_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","unit_price":299.0,"unit_cost":128.0,"units_sold":365,"revenue":101272.5,"profit":54552.5,"order_count":230,"margin_pct":53.87},{"product_id":"PRD-103","name":"MagCharge Pro Dock","category":"Electronics","unit_price":119.0,"unit_cost":42.0,"units_sold":266,"revenue":29483.22,"profit":18311.22,"order_count":160,"margin_pct":62.11},{"product_id":"PRD-114","name":"Organic Cotton Crew Tee","category":"Apparel","unit_price":38.0,"unit_cost":11.0,"units_sold":264,"revenue":9279.4,"profit":6375.4,"order_count":179,"margin_pct":68.7},{"product_id":"PRD-108","name":"HEPA Air Purifier Mini","category":"Home & Living","unit_price":219.0,"unit_cost":92.0,"units_sold":242,"revenue":49327.56,"profit":27063.56,"order_count":151,"margin_pct":54.86},{"product_id":"PRD-111","name":"Merino Tech Hoodie","category":"Apparel","unit_price":138.0,"unit_cost":49.0,"units_sold":224,"revenue":28553.71,"profit":17577.71,"order_count":149,"margin_pct":61.56}],"low_performing_products":[{"product_id":"PRD-115","name":"Performance Merino Socks","category":"Apparel","unit_price":24.0,"unit_cost":7.0,"units_sold":58,"revenue":1292.17,"profit":886.17,"order_count":30,"margin_pct":68.58},{"product_id":"PRD-124","name":"Silicone Resistance Bands","category":"Fitness","unit_price":29.0,"unit_cost":8.0,"units_sold":55,"revenue":1481.19,"profit":1041.19,"order_count":35,"margin_pct":70.29},{"product_id":"PRD-119","name":"Cedarwood Beard & Face Oil","category":"Beauty & Care","unit_price":36.0,"unit_cost":10.0,"units_sold":46,"revenue":1545.56,"profit":1085.56,"order_count":30,"margin_pct":70.24},{"product_id":"PRD-110","name":"Acoustic Felt Desk Mat","category":"Home & Living","unit_price":44.0,"unit_cost":14.0,"units_sold":47,"revenue":1929.71,"profit":1271.71,"order_count":32,"margin_pct":65.9},{"product_id":"PRD-118","name":"Mineral SPF 50 Fluid","category":"Beauty & Care","unit_price":42.0,"unit_cost":12.0,"units_sold":122,"revenue":4718.35,"profit":3254.35,"order_count":87,"margin_pct":68.97}]}},"chart":{"chart_id":"top_products","title":"Top 5 Products by Revenue","subtitle":"Highest-grossing SKUs across completed orders","chart_kind":"horizontal_bar","labels":["Aero ANC Headphones","Adjustable Dumbbell Pair","HEPA Air Purifier Mini","All-Weather Commuter Jacket","Studio 4K Webcam"],"datasets":[{"label":"Revenue ($)","data":[101272.5,58717.61,49327.56,39734.14,37979.75],"color":"#0071E3"}],"unit":"USD","source_metric":"get_product_metrics.highest_revenue_products"},"grounding":{"score_pct":100.0,"verified_numbers":14,"total_numbers_checked":14,"unverified_numbers":[],"status":"verified"},"trace":[{"step":1,"tool":"get_top_products","arguments":{"top_n":5},"duration_ms":3.11,"status":"ok","summary":"Ranked 24 products; #1 by revenue is Aero ANC Headphones.","sql":null},{"step":2,"tool":"generate_chart","arguments":{"chart_type":"top_products","limit":5},"duration_ms":2.81,"status":"ok","summary":"Built horizontal_bar chart 'Top 5 Products by Revenue' (5 points).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"Show me monthly revenue as a chart.":{"question":"Show me monthly revenue as a chart.","supported":true,"intent":"monthly_revenue_and_sales","answer":"Across the 12-month period, total completed revenue was $519,045.25 from 1685 orders (AOV: $308.04, gross margin: 58.09%). Peak revenue occurred in 2026-09 ($56,546.46), while the latest month (2026-10) recorded $24,554.98 (-56.58% MoM).","insights":["Peak Month: 2026-09 reached $56,546.46 across 166 orders.","Latest Month (2026-10): $24,554.98 revenue, 117 orders, and $209.87 AOV.","Overall Profitability: $301,490.25 gross profit (58.09% margin)."],"data":{"sales":{"filters":{"month":null,"category":null},"kpis":{"total_revenue":519045.25,"total_profit":301490.25,"gross_margin_pct":58.09,"total_orders":1685,"active_customers":257,"average_order_value":308.04,"total_units_sold":3920,"avg_discount_pct":7.21,"latest_month":"2026-10","previous_month":"2026-09","mom_revenue_change_pct":-56.58},"monthly_revenue":[{"month":"2025-11","revenue":39348.83,"profit":22982.83,"orders":124,"customers":100,"aov":317.33,"avg_discount_pct":6.28},{"month":"2025-12","revenue":49359.51,"profit":28039.51,"orders":160,"customers":104,"aov":308.5,"avg_discount_pct":9.92},{"month":"2026-01","revenue":39365.84,"profit":23347.84,"orders":121,"customers":100,"aov":325.34,"avg_discount_pct":5.04},{"month":"2026-02","revenue":38041.79,"profit":22315.79,"orders":118,"customers":92,"aov":322.39,"avg_discount_pct":4.79},{"month":"2026-03","revenue":40030.12,"profit":23436.12,"orders":132,"customers":106,"aov":303.26,"avg_discount_pct":6.21},{"month":"2026-04","revenue":40378.08,"profit":23663.08,"orders":144,"customers":103,"aov":280.4,"avg_discount_pct":5.96},{"month":"2026-05","revenue":43217.73,"profit":25420.73,"orders":144,"customers":109,"aov":300.12,"avg_discount_pct":6.56},{"month":"2026-06","revenue":50333.38,"profit":29160.38,"orders":149,"customers":106,"aov":337.81,"avg_discount_pct":7.04},{"month":"2026-07","revenue":47793.21,"profit":27561.21,"orders":151,"customers":98,"aov":316.51,"avg_discount_pct":7.52},{"month":"2026-08","revenue":50075.32,"profit":29014.32,"orders":159,"customers":94,"aov":314.94,"avg_discount_pct":7.48},{"month":"2026-09","revenue":56546.46,"profit":32815.46,"orders":166,"customers":106,"aov":340.64,"avg_discount_pct":6.03},{"month":"2026-10","revenue":24554.98,"profit":13732.98,"orders":117,"customers":83,"aov":209.87,"avg_discount_pct":13.89}],"revenue_by_category":[{"category":"Electronics","revenue":204104.08,"profit":116102.08,"orders":694,"units_sold":1171,"revenue_share_pct":39.32},{"category":"Fitness","revenue":101780.01,"profit":55411.01,"orders":434,"units_sold":685,"revenue_share_pct":19.61},{"category":"Home & Living","revenue":96512.52,"profit":56089.52,"orders":459,"units_sold":727,"revenue_share_pct":18.59},{"category":"Apparel","revenue":86540.92,"profit":52651.92,"orders":542,"units_sold":828,"revenue_share_pct":16.67},{"category":"Beauty & Care","revenue":30107.72,"profit":21235.72,"orders":345,"units_sold":509,"revenue_share_pct":5.8}],"revenue_by_channel":[{"channel":"Web","revenue":258602.06,"orders":851},{"channel":"Mobile App","revenue":192921.47,"orders":614},{"channel":"Marketplace","revenue":67521.72,"orders":220}]},"category_lead_usd":102324.07},"chart":{"chart_id":"monthly_revenue","title":"Monthly Revenue & Gross Profit","subtitle":"Completed orders across the trailing 12 months (USD)","chart_kind":"line","labels":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"datasets":[{"label":"Revenue ($)","data":[39348.83,49359.51,39365.84,38041.79,40030.12,40378.08,43217.73,50333.38,47793.21,50075.32,56546.46,24554.98],"color":"#0071E3"},{"label":"Gross Profit ($)","data":[22982.83,28039.51,23347.84,22315.79,23436.12,23663.08,25420.73,29160.38,27561.21,29014.32,32815.46,13732.98],"color":"#34C759"}],"unit":"USD","source_metric":"get_sales_metrics.monthly_revenue"},"grounding":{"score_pct":100.0,"verified_numbers":13,"total_numbers_checked":13,"unverified_numbers":[],"status":"verified"},"trace":[{"step":1,"tool":"get_sales_metrics","arguments":{},"duration_ms":9.51,"status":"ok","summary":"Computed sales KPIs: $519,045.25 across 1685 orders.","sql":null},{"step":2,"tool":"generate_chart","arguments":{"chart_type":"monthly_revenue"},"duration_ms":9.02,"status":"ok","summary":"Built line chart 'Monthly Revenue & Gross Profit' (12 points).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"Which customers have not purchased recently?":{"question":"Which customers have not purchased recently?","supported":true,"intent":"customer_analysis","answer":"119 out of 260 customers have not made a completed purchase in the past 60 days (cutoff 2026-08-29). Highest-value inactive accounts include: Rohan Brooks ($4,014.40, last order 2026-08-26), Tessa Reddy ($3,901.92, last order 2026-08-01), Maya Reddy ($3,898.18, last order 2026-07-26), Aarav Brooks ($3,566.82, last order 2026-07-17), Noah Brooks ($3,345.82, last order 2026-06-01).","insights":["Repeat Customer Rate: 95.33% (245 repeat vs. 12 one-time buyers).","Latest-Month New Customers: 0 first-time buyers acquired.","Win-Back Opportunity: 119 inactive accounts can be targeted in the What-If Recovery Simulator to quantify reactivation impact."],"data":{"customers":{"reference_date":"2026-10-28","inactive_threshold_days":60,"cutoff_date":"2026-08-29","summary":{"total_customers":260,"purchasing_customers":257,"new_customers_latest_month":0,"repeat_customers":245,"one_time_customers":12,"inactive_customers_count":119,"repeat_rate_pct":95.33},"top_customers":[{"customer_id":"CUST-0004","name":"Daniel Hayes","region":"North America","segment":"Consumer","order_count":20,"total_spent":8678.52,"last_order_date":"2026-10-13"},{"customer_id":"CUST-0016","name":"Zara Thompson","region":"Europe","segment":"Consumer","order_count":22,"total_spent":8402.36,"last_order_date":"2026-09-11"},{"customer_id":"CUST-0011","name":"Hannah Kim","region":"Europe","segment":"Pro","order_count":21,"total_spent":7472.1,"last_order_date":"2026-10-11"},{"customer_id":"CUST-0012","name":"Elena Alvarez","region":"North America","segment":"Enterprise","order_count":25,"total_spent":7445.88,"last_order_date":"2026-09-24"},{"customer_id":"CUST-0026","name":"Rohan Okafor","region":"Europe","segment":"Consumer","order_count":25,"total_spent":7283.85,"last_order_date":"2026-10-10"}],"inactive_customers":[{"customer_id":"CUST-0019","name":"Rohan Brooks","region":"North America","segment":"Enterprise","order_count":11,"total_spent":4014.4,"last_order_date":"2026-08-26","days_since_last_order":63},{"customer_id":"CUST-0031","name":"Tessa Reddy","region":"Asia-Pacific","segment":"Consumer","order_count":12,"total_spent":3901.92,"last_order_date":"2026-08-01","days_since_last_order":88},{"customer_id":"CUST-0248","name":"Maya Reddy","region":"Latin America","segment":"Consumer","order_count":10,"total_spent":3898.18,"last_order_date":"2026-07-26","days_since_last_order":94},{"customer_id":"CUST-0260","name":"Aarav Brooks","region":"Asia-Pacific","segment":"Consumer","order_count":7,"total_spent":3566.82,"last_order_date":"2026-07-17","days_since_last_order":103},{"customer_id":"CUST-0181","name":"Noah Brooks","region":"Asia-Pacific","segment":"Consumer","order_count":7,"total_spent":3345.82,"last_order_date":"2026-06-01","days_since_last_order":149},{"customer_id":"CUST-0211","name":"Oliver Reyes","region":"Asia-Pacific","segment":"Pro","order_count":7,"total_spent":3329.5,"last_order_date":"2026-05-16","days_since_last_order":165},{"customer_id":"CUST-0250","name":"Meera Gupta","region":"North America","segment":"Pro","order_count":8,"total_spent":3172.62,"last_order_date":"2026-07-21","days_since_last_order":99},{"customer_id":"CUST-0209","name":"Clara Sullivan","region":"Asia-Pacific","segment":"Enterprise","order_count":8,"total_spent":3054.68,"last_order_date":"2026-03-10","days_since_last_order":232},{"customer_id":"CUST-0244","name":"Chloe Brooks","region":"Europe","segment":"Pro","order_count":9,"total_spent":2969.89,"last_order_date":"2026-07-05","days_since_last_order":115},{"customer_id":"CUST-0100","name":"Rohan Thompson","region":"Europe","segment":"Consumer","order_count":6,"total_spent":2964.75,"last_order_date":"2026-05-14","days_since_last_order":167},{"customer_id":"CUST-0174","name":"Ananya Morales","region":"Europe","segment":"Consumer","order_count":5,"total_spent":2837.11,"last_order_date":"2026-07-28","days_since_last_order":92},{"customer_id":"CUST-0212","name":"Elena Singh","region":"Europe","segment":"Consumer","order_count":9,"total_spent":2786.09,"last_order_date":"2026-07-09","days_since_last_order":111},{"customer_id":"CUST-0205","name":"Lucas Bennett","region":"North America","segment":"Pro","order_count":9,"total_spent":2751.7,"last_order_date":"2026-07-04","days_since_last_order":116},{"customer_id":"CUST-0223","name":"Sana Thompson","region":"North America","segment":"Consumer","order_count":7,"total_spent":2712.93,"last_order_date":"2026-07-12","days_since_last_order":108},{"customer_id":"CUST-0245","name":"Sophia Alvarez","region":"Europe","segment":"Consumer","order_count":6,"total_spent":2650.22,"last_order_date":"2026-07-06","days_since_last_order":114},{"customer_id":"CUST-0247","name":"Clara Reddy","region":"Europe","segment":"Consumer","order_count":9,"total_spent":2641.18,"last_order_date":"2026-07-24","days_since_last_order":96},{"customer_id":"CUST-0015","name":"Clara Martinez","region":"Europe","segment":"Consumer","order_count":10,"total_spent":2580.96,"last_order_date":"2026-08-13","days_since_last_order":76},{"customer_id":"CUST-0215","name":"Emma Singh","region":"North America","segment":"Pro","order_count":8,"total_spent":2517.18,"last_order_date":"2026-07-18","days_since_last_order":102},{"customer_id":"CUST-0255","name":"Rohan Brooks","region":"North America","segment":"Consumer","order_count":8,"total_spent":2505.49,"last_order_date":"2026-06-19","days_since_last_order":131},{"customer_id":"CUST-0129","name":"Hannah Gupta","region":"North America","segment":"Consumer","order_count":7,"total_spent":2501.2,"last_order_date":"2026-08-10","days_since_last_order":79}]}},"chart":null,"grounding":{"score_pct":100.0,"verified_numbers":13,"total_numbers_checked":13,"unverified_numbers":[],"status":"verified"},"trace":[{"step":1,"tool":"get_customer_metrics","arguments":{"inactive_days":60,"top_n":5},"duration_ms":4.58,"status":"ok","summary":"Analyzed 260 customers (119 inactive).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"Which category generated the most revenue?":{"question":"Which category generated the most revenue?","supported":true,"intent":"category_analysis","answer":"Electronics generated the most revenue at $204,104.08 (39.32% of total revenue across 694 orders). Full breakdown: Electronics: $204,104.08 (39.32%); Fitness: $101,780.01 (19.61%); Home & Living: $96,512.52 (18.59%); Apparel: $86,540.92 (16.67%); Beauty & Care: $30,107.72 (5.8%).","insights":["Top Category Lead: Electronics outperformed #2 Fitness ($101,780.01) by $102,324.07.","Profit Contribution: Electronics delivered $116,102.08 in gross profit.","Smallest Category: Beauty & Care accounted for $30,107.72 (5.8%)."],"data":{"sales":{"filters":{"month":null,"category":null},"kpis":{"total_revenue":519045.25,"total_profit":301490.25,"gross_margin_pct":58.09,"total_orders":1685,"active_customers":257,"average_order_value":308.04,"total_units_sold":3920,"avg_discount_pct":7.21,"latest_month":"2026-10","previous_month":"2026-09","mom_revenue_change_pct":-56.58},"monthly_revenue":[{"month":"2025-11","revenue":39348.83,"profit":22982.83,"orders":124,"customers":100,"aov":317.33,"avg_discount_pct":6.28},{"month":"2025-12","revenue":49359.51,"profit":28039.51,"orders":160,"customers":104,"aov":308.5,"avg_discount_pct":9.92},{"month":"2026-01","revenue":39365.84,"profit":23347.84,"orders":121,"customers":100,"aov":325.34,"avg_discount_pct":5.04},{"month":"2026-02","revenue":38041.79,"profit":22315.79,"orders":118,"customers":92,"aov":322.39,"avg_discount_pct":4.79},{"month":"2026-03","revenue":40030.12,"profit":23436.12,"orders":132,"customers":106,"aov":303.26,"avg_discount_pct":6.21},{"month":"2026-04","revenue":40378.08,"profit":23663.08,"orders":144,"customers":103,"aov":280.4,"avg_discount_pct":5.96},{"month":"2026-05","revenue":43217.73,"profit":25420.73,"orders":144,"customers":109,"aov":300.12,"avg_discount_pct":6.56},{"month":"2026-06","revenue":50333.38,"profit":29160.38,"orders":149,"customers":106,"aov":337.81,"avg_discount_pct":7.04},{"month":"2026-07","revenue":47793.21,"profit":27561.21,"orders":151,"customers":98,"aov":316.51,"avg_discount_pct":7.52},{"month":"2026-08","revenue":50075.32,"profit":29014.32,"orders":159,"customers":94,"aov":314.94,"avg_discount_pct":7.48},{"month":"2026-09","revenue":56546.46,"profit":32815.46,"orders":166,"customers":106,"aov":340.64,"avg_discount_pct":6.03},{"month":"2026-10","revenue":24554.98,"profit":13732.98,"orders":117,"customers":83,"aov":209.87,"avg_discount_pct":13.89}],"revenue_by_category":[{"category":"Electronics","revenue":204104.08,"profit":116102.08,"orders":694,"units_sold":1171,"revenue_share_pct":39.32},{"category":"Fitness","revenue":101780.01,"profit":55411.01,"orders":434,"units_sold":685,"revenue_share_pct":19.61},{"category":"Home & Living","revenue":96512.52,"profit":56089.52,"orders":459,"units_sold":727,"revenue_share_pct":18.59},{"category":"Apparel","revenue":86540.92,"profit":52651.92,"orders":542,"units_sold":828,"revenue_share_pct":16.67},{"category":"Beauty & Care","revenue":30107.72,"profit":21235.72,"orders":345,"units_sold":509,"revenue_share_pct":5.8}],"revenue_by_channel":[{"channel":"Web","revenue":258602.06,"orders":851},{"channel":"Mobile App","revenue":192921.47,"orders":614},{"channel":"Marketplace","revenue":67521.72,"orders":220}]},"category_lead_usd":102324.07},"chart":{"chart_id":"revenue_by_category","title":"Revenue by Product Category","subtitle":"Total completed-order revenue by retail category","chart_kind":"bar","labels":["Electronics","Fitness","Home & Living","Apparel","Beauty & Care"],"datasets":[{"label":"Revenue ($)","data":[204104.08,101780.01,96512.52,86540.92,30107.72],"color":"#5E5CE6"}],"unit":"USD","source_metric":"get_sales_metrics.revenue_by_category"},"grounding":{"score_pct":100.0,"verified_numbers":18,"total_numbers_checked":18,"unverified_numbers":[],"status":"verified"},"trace":[{"step":1,"tool":"get_sales_metrics","arguments":{},"duration_ms":8.83,"status":"ok","summary":"Computed sales KPIs: $519,045.25 across 1685 orders.","sql":null},{"step":2,"tool":"generate_chart","arguments":{"chart_type":"revenue_by_category"},"duration_ms":8.96,"status":"ok","summary":"Built bar chart 'Revenue by Product Category' (5 points).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"Why did revenue decline last month?":{"question":"Why did revenue decline last month?","supported":true,"intent":"multi_step_revenue_diagnosis","answer":"Revenue declined by $31,991.48 (-56.58%) in 2026-10 ($24,554.98) compared to 2026-09 ($56,546.46). Three primary factors drove this drop: (1) completed orders fell by 49 orders (-29.52%), contributing $-16,691.36 to the decline; (2) Average Order Value dropped from $340.64 to $209.87 (-38.39%) as average discounts rose by +7.86 percentage points to 13.89%; and (3) Electronics saw the steepest category contraction ($-16,713.43, -72.7%).","insights":["Volume vs. Price Bridge: Lower order volume accounted for $-16,691.36 while lower AOV accounted for $-15,300.09.","Category & SKU Drag: Electronics dropped $16,713.43 and Fitness dropped $7,223.62; Aero ANC Headphones had the largest SKU drop ($-9,538.11).","Customer Retention Signal: Repeat-customer orders fell from 165 to 117 (-48 orders), with 119 customers now inactive (60+ days)."],"data":{"diagnosis":{"baseline_month":"2026-09","target_month":"2026-10","baseline":{"month":"2026-09","revenue":56546.46,"profit":32815.46,"orders":166,"customers":106,"units":394,"aov":340.64,"avg_discount_pct":6.03,"cancelled_or_refunded":8,"cancellation_rate_pct":4.6},"target":{"month":"2026-10","revenue":24554.98,"profit":13732.98,"orders":117,"customers":83,"units":223,"aov":209.87,"avg_discount_pct":13.89,"cancelled_or_refunded":17,"cancellation_rate_pct":12.69},"deltas":{"revenue_delta":-31991.48,"revenue_delta_pct":-56.58,"orders_delta":-49,"orders_delta_pct":-29.52,"aov_delta":-130.77,"aov_delta_pct":-38.39,"discount_delta_pp":7.86,"cancellation_rate_delta_pp":8.09,"volume_effect_usd":-16691.36,"aov_effect_usd":-15300.09},"customer_activity":{"prev_repeat_orders":165,"curr_repeat_orders":117,"repeat_orders_delta":-48,"prev_new_orders":1,"curr_new_orders":0,"new_orders_delta":-1},"category_deltas":[{"category":"Electronics","prev_revenue":22988.01,"curr_revenue":6274.58,"revenue_delta":-16713.43,"revenue_delta_pct":-72.7,"prev_orders":72,"curr_orders":25},{"category":"Fitness","prev_revenue":11418.04,"curr_revenue":4194.42,"revenue_delta":-7223.62,"revenue_delta_pct":-63.26,"prev_orders":40,"curr_orders":25},{"category":"Home & Living","prev_revenue":10910.18,"curr_revenue":5798.28,"revenue_delta":-5111.9,"revenue_delta_pct":-46.85,"prev_orders":54,"curr_orders":37},{"category":"Apparel","prev_revenue":8191.7,"curr_revenue":5375.91,"revenue_delta":-2815.79,"revenue_delta_pct":-34.37,"prev_orders":47,"curr_orders":38},{"category":"Beauty & Care","prev_revenue":3038.53,"curr_revenue":2911.79,"revenue_delta":-126.74,"revenue_delta_pct":-4.17,"prev_orders":37,"curr_orders":35}],"top_declining_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","prev_revenue":13915.18,"curr_revenue":4377.07,"revenue_delta":-9538.11},{"product_id":"PRD-121","name":"Adjustable Dumbbell Pair","category":"Fitness","prev_revenue":6493.53,"curr_revenue":1475.92,"revenue_delta":-5017.61},{"product_id":"PRD-102","name":"Studio 4K Webcam","category":"Electronics","prev_revenue":2483.09,"curr_revenue":167.27,"revenue_delta":-2315.82},{"product_id":"PRD-104","name":"Mechanical Tactile Keyboard","category":"Electronics","prev_revenue":3046.29,"curr_revenue":816.77,"revenue_delta":-2229.52},{"product_id":"PRD-103","name":"MagCharge Pro Dock","category":"Electronics","prev_revenue":2876.22,"curr_revenue":839.07,"revenue_delta":-2037.15}]},"customer_summary":{"total_customers":260,"purchasing_customers":257,"new_customers_latest_month":0,"repeat_customers":245,"one_time_customers":12,"inactive_customers_count":119,"repeat_rate_pct":95.33},"inactive_threshold_days":60,"latest_kpis":{"total_revenue":519045.25,"total_profit":301490.25,"gross_margin_pct":58.09,"total_orders":1685,"active_customers":257,"average_order_value":308.04,"total_units_sold":3920,"avg_discount_pct":7.21,"latest_month":"2026-10","previous_month":"2026-09","mom_revenue_change_pct":-56.58}},"chart":{"chart_id":"revenue_decline_bridge","title":"Category Revenue Change (2026-09 \u2192 2026-10)","subtitle":"Month-over-month revenue delta by category (USD)","chart_kind":"bar","labels":["Electronics","Fitness","Home & Living","Apparel","Beauty & Care"],"datasets":[{"label":"MoM Revenue Delta ($)","data":[-16713.43,-7223.62,-5111.9,-2815.79,-126.74],"color":"#FF3B30"}],"unit":"USD","source_metric":"diagnose_revenue_change.category_deltas"},"grounding":{"score_pct":100.0,"verified_numbers":24,"total_numbers_checked":24,"unverified_numbers":[],"status":"verified"},"trace":[{"step":1,"tool":"get_sales_metrics","arguments":{},"duration_ms":9.88,"status":"ok","summary":"Computed sales KPIs: $519,045.25 across 1685 orders.","sql":null},{"step":2,"tool":"diagnose_revenue_change","arguments":{},"duration_ms":5.67,"status":"ok","summary":"Decomposed 2026-09\u21922026-10 change (-56.58%).","sql":null},{"step":3,"tool":"get_customer_metrics","arguments":{"inactive_days":60,"top_n":5},"duration_ms":4.63,"status":"ok","summary":"Analyzed 260 customers (119 inactive).","sql":null},{"step":4,"tool":"generate_chart","arguments":{"chart_type":"revenue_decline_bridge"},"duration_ms":5.35,"status":"ok","summary":"Built bar chart 'Category Revenue Change (2026-09 \u2192 2026-10)' (5 points).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"Show low-performing products":{"question":"Show low-performing products","supported":true,"intent":"product_performance","answer":"The 5 lowest-performing products by revenue are: Performance Merino Socks ($1,292.17, 58 units); Silicone Resistance Bands ($1,481.19, 55 units); Cedarwood Beard & Face Oil ($1,545.56, 46 units); Acoustic Felt Desk Mat ($1,929.71, 47 units); Mineral SPF 50 Fluid ($4,718.35, 122 units).","insights":["Lowest Revenue SKU: Performance Merino Socks (Apparel) generated $1,292.17 across 58 units.","Catalog Benchmark: Top SKU Aero ANC Headphones generated $101,272.50.","Recommendation: Bundle low-velocity SKUs as cart add-ons or review pricing/placement."],"data":{"products":{"total_products":24,"category_filter":null,"highest_revenue_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","unit_price":299.0,"unit_cost":128.0,"units_sold":365,"revenue":101272.5,"profit":54552.5,"order_count":230,"margin_pct":53.87},{"product_id":"PRD-121","name":"Adjustable Dumbbell Pair","category":"Fitness","unit_price":289.0,"unit_cost":134.0,"units_sold":219,"revenue":58717.61,"profit":29371.61,"order_count":141,"margin_pct":50.02},{"product_id":"PRD-108","name":"HEPA Air Purifier Mini","category":"Home & Living","unit_price":219.0,"unit_cost":92.0,"units_sold":242,"revenue":49327.56,"profit":27063.56,"order_count":151,"margin_pct":54.86},{"product_id":"PRD-112","name":"All-Weather Commuter Jacket","category":"Apparel","unit_price":225.0,"unit_cost":88.0,"units_sold":191,"revenue":39734.14,"profit":22926.14,"order_count":126,"margin_pct":57.7},{"product_id":"PRD-102","name":"Studio 4K Webcam","category":"Electronics","unit_price":189.0,"unit_cost":74.0,"units_sold":216,"revenue":37979.75,"profit":21995.75,"order_count":144,"margin_pct":57.91}],"top_selling_products":[{"product_id":"PRD-101","name":"Aero ANC Headphones","category":"Electronics","unit_price":299.0,"unit_cost":128.0,"units_sold":365,"revenue":101272.5,"profit":54552.5,"order_count":230,"margin_pct":53.87},{"product_id":"PRD-103","name":"MagCharge Pro Dock","category":"Electronics","unit_price":119.0,"unit_cost":42.0,"units_sold":266,"revenue":29483.22,"profit":18311.22,"order_count":160,"margin_pct":62.11},{"product_id":"PRD-114","name":"Organic Cotton Crew Tee","category":"Apparel","unit_price":38.0,"unit_cost":11.0,"units_sold":264,"revenue":9279.4,"profit":6375.4,"order_count":179,"margin_pct":68.7},{"product_id":"PRD-108","name":"HEPA Air Purifier Mini","category":"Home & Living","unit_price":219.0,"unit_cost":92.0,"units_sold":242,"revenue":49327.56,"profit":27063.56,"order_count":151,"margin_pct":54.86},{"product_id":"PRD-111","name":"Merino Tech Hoodie","category":"Apparel","unit_price":138.0,"unit_cost":49.0,"units_sold":224,"revenue":28553.71,"profit":17577.71,"order_count":149,"margin_pct":61.56}],"low_performing_products":[{"product_id":"PRD-115","name":"Performance Merino Socks","category":"Apparel","unit_price":24.0,"unit_cost":7.0,"units_sold":58,"revenue":1292.17,"profit":886.17,"order_count":30,"margin_pct":68.58},{"product_id":"PRD-124","name":"Silicone Resistance Bands","category":"Fitness","unit_price":29.0,"unit_cost":8.0,"units_sold":55,"revenue":1481.19,"profit":1041.19,"order_count":35,"margin_pct":70.29},{"product_id":"PRD-119","name":"Cedarwood Beard & Face Oil","category":"Beauty & Care","unit_price":36.0,"unit_cost":10.0,"units_sold":46,"revenue":1545.56,"profit":1085.56,"order_count":30,"margin_pct":70.24},{"product_id":"PRD-110","name":"Acoustic Felt Desk Mat","category":"Home & Living","unit_price":44.0,"unit_cost":14.0,"units_sold":47,"revenue":1929.71,"profit":1271.71,"order_count":32,"margin_pct":65.9},{"product_id":"PRD-118","name":"Mineral SPF 50 Fluid","category":"Beauty & Care","unit_price":42.0,"unit_cost":12.0,"units_sold":122,"revenue":4718.35,"profit":3254.35,"order_count":87,"margin_pct":68.97}]}},"chart":{"chart_id":"top_products","title":"Top 5 Products by Revenue","subtitle":"Highest-grossing SKUs across completed orders","chart_kind":"horizontal_bar","labels":["Aero ANC Headphones","Adjustable Dumbbell Pair","HEPA Air Purifier Mini","All-Weather Commuter Jacket","Studio 4K Webcam"],"datasets":[{"label":"Revenue ($)","data":[101272.5,58717.61,49327.56,39734.14,37979.75],"color":"#0071E3"}],"unit":"USD","source_metric":"get_product_metrics.highest_revenue_products"},"grounding":{"score_pct":93.3,"verified_numbers":14,"total_numbers_checked":15,"unverified_numbers":["5"],"status":"high_confidence"},"trace":[{"step":1,"tool":"get_top_products","arguments":{"top_n":5},"duration_ms":3.07,"status":"ok","summary":"Ranked 24 products; #1 by revenue is Aero ANC Headphones.","sql":null},{"step":2,"tool":"generate_chart","arguments":{"chart_type":"top_products","limit":5},"duration_ms":2.77,"status":"ok","summary":"Built horizontal_bar chart 'Top 5 Products by Revenue' (5 points).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"Revenue by sales channel":{"question":"Revenue by sales channel","supported":true,"intent":"channel_analysis","answer":"Revenue by sales channel: Web: $258,602.06 (851 orders); Mobile App: $192,921.47 (614 orders); Marketplace: $67,521.72 (220 orders).","insights":["Primary Channel: Web leads with $258,602.06 across 851 orders."],"data":{"sales":{"filters":{"month":null,"category":null},"kpis":{"total_revenue":519045.25,"total_profit":301490.25,"gross_margin_pct":58.09,"total_orders":1685,"active_customers":257,"average_order_value":308.04,"total_units_sold":3920,"avg_discount_pct":7.21,"latest_month":"2026-10","previous_month":"2026-09","mom_revenue_change_pct":-56.58},"monthly_revenue":[{"month":"2025-11","revenue":39348.83,"profit":22982.83,"orders":124,"customers":100,"aov":317.33,"avg_discount_pct":6.28},{"month":"2025-12","revenue":49359.51,"profit":28039.51,"orders":160,"customers":104,"aov":308.5,"avg_discount_pct":9.92},{"month":"2026-01","revenue":39365.84,"profit":23347.84,"orders":121,"customers":100,"aov":325.34,"avg_discount_pct":5.04},{"month":"2026-02","revenue":38041.79,"profit":22315.79,"orders":118,"customers":92,"aov":322.39,"avg_discount_pct":4.79},{"month":"2026-03","revenue":40030.12,"profit":23436.12,"orders":132,"customers":106,"aov":303.26,"avg_discount_pct":6.21},{"month":"2026-04","revenue":40378.08,"profit":23663.08,"orders":144,"customers":103,"aov":280.4,"avg_discount_pct":5.96},{"month":"2026-05","revenue":43217.73,"profit":25420.73,"orders":144,"customers":109,"aov":300.12,"avg_discount_pct":6.56},{"month":"2026-06","revenue":50333.38,"profit":29160.38,"orders":149,"customers":106,"aov":337.81,"avg_discount_pct":7.04},{"month":"2026-07","revenue":47793.21,"profit":27561.21,"orders":151,"customers":98,"aov":316.51,"avg_discount_pct":7.52},{"month":"2026-08","revenue":50075.32,"profit":29014.32,"orders":159,"customers":94,"aov":314.94,"avg_discount_pct":7.48},{"month":"2026-09","revenue":56546.46,"profit":32815.46,"orders":166,"customers":106,"aov":340.64,"avg_discount_pct":6.03},{"month":"2026-10","revenue":24554.98,"profit":13732.98,"orders":117,"customers":83,"aov":209.87,"avg_discount_pct":13.89}],"revenue_by_category":[{"category":"Electronics","revenue":204104.08,"profit":116102.08,"orders":694,"units_sold":1171,"revenue_share_pct":39.32},{"category":"Fitness","revenue":101780.01,"profit":55411.01,"orders":434,"units_sold":685,"revenue_share_pct":19.61},{"category":"Home & Living","revenue":96512.52,"profit":56089.52,"orders":459,"units_sold":727,"revenue_share_pct":18.59},{"category":"Apparel","revenue":86540.92,"profit":52651.92,"orders":542,"units_sold":828,"revenue_share_pct":16.67},{"category":"Beauty & Care","revenue":30107.72,"profit":21235.72,"orders":345,"units_sold":509,"revenue_share_pct":5.8}],"revenue_by_channel":[{"channel":"Web","revenue":258602.06,"orders":851},{"channel":"Mobile App","revenue":192921.47,"orders":614},{"channel":"Marketplace","revenue":67521.72,"orders":220}]},"category_lead_usd":102324.07},"chart":{"chart_id":"channel_mix","title":"Revenue by Sales Channel","subtitle":"Completed order revenue distribution across channels","chart_kind":"doughnut","labels":["Web","Mobile App","Marketplace"],"datasets":[{"label":"Revenue ($)","data":[258602.06,192921.47,67521.72],"color":"#32ADE6"}],"unit":"USD","source_metric":"get_sales_metrics.revenue_by_channel"},"grounding":{"score_pct":100.0,"verified_numbers":8,"total_numbers_checked":8,"unverified_numbers":[],"status":"verified"},"trace":[{"step":1,"tool":"get_sales_metrics","arguments":{},"duration_ms":9.63,"status":"ok","summary":"Computed sales KPIs: $519,045.25 across 1685 orders.","sql":null},{"step":2,"tool":"generate_chart","arguments":{"chart_type":"channel_mix"},"duration_ms":9.6,"status":"ok","summary":"Built doughnut chart 'Revenue by Sales Channel' (3 points).","sql":null}],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":true}},"What is the weather in Tokyo today?":{"question":"What is the weather in Tokyo today?","supported":false,"intent":"unsupported_or_out_of_scope","answer":"I cannot answer that question because it falls outside the e-commerce business dataset (or requests an unsupported operation). I only have verified access to customers, products, orders, and sales transactions (2025-11 through 2026-10). Try asking about monthly revenue, top products, category performance, inactive customers, or why revenue declined last month.","insights":["Supported domains: Sales & Revenue, Orders & AOV, Product Performance, Customer Retention, and Dynamic Charts.","Write or schema-modifying SQL operations are strictly blocked by the read-only guardrail."],"data":{},"chart":null,"grounding":{"score_pct":100.0,"verified_numbers":0,"total_numbers_checked":0,"unverified_numbers":[],"status":"no_numeric_claims"},"trace":[],"llm_metadata":{"provider":"Deterministic Grounded Fallback (set GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY for live LLM)","model":"rule-grounded-v1","mode":"deterministic_fallback","llm_called":false,"fallback_used":false}}}};
+
+    let STATE = {
+      dashboard: EMBEDDED_BUNDLE.dashboard,
+      qaCache: EMBEDDED_BUNDLE.qa_cache,
+      activeView: "overview",
+      apiAvailable: false,
+      lastResponse: null,
+      charts: {},
+      simValues: { vol: 25, aov: 12, win: 25, disc: 6 },
+    };
+
+    const fmtUSD = (v) => "$" + Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (v) => Math.round(Number(v || 0)).toLocaleString("en-US");
+    const escapeHTML = (value) => {
+      const node = document.createElement("span");
+      node.textContent = String(value ?? "");
+      return node.innerHTML;
+    };
+
+    // =========================================================================
+    // 2. APPLE FLUID SPRING ENGINE (§3 Interruptibility, §4 Springs, §5 Velocity, §6 Projection, §9 Rubberband)
+    // =========================================================================
+    const prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function createSpring(initial, { damping = 1.0, response = 0.35, onUpdate }) {
+      let value = initial;
+      let target = initial;
+      let velocity = 0;
+      let rafId = null;
+      let lastTime = null;
+
+      const stiffness = Math.pow((2 * Math.PI) / response, 2);
+      const c = (4 * Math.PI * damping) / response;
+
+      function tick(now) {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min(0.032, (now - lastTime) / 1000);
+        lastTime = now;
+
+        const displacement = value - target;
+        const accel = -stiffness * displacement - c * velocity;
+        velocity += accel * dt;
+        value += velocity * dt;
+
+        onUpdate(value);
+
+        if (Math.abs(value - target) < 0.05 && Math.abs(velocity) < 0.5) {
+          value = target;
+          velocity = 0;
+          onUpdate(value);
+          rafId = null;
+          lastTime = null;
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      return {
+        getValue: () => value,
+        setImmediate(v) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          lastTime = null;
+          value = target = v;
+          velocity = 0;
+          onUpdate(value);
+        },
+        animateTo(newTarget, initialVelocity = null) {
+          target = newTarget;
+          if (initialVelocity !== null) velocity = initialVelocity;
+          if (prefersReducedMotion()) {
+            this.setImmediate(newTarget);
+            return;
+          }
+          if (!rafId) {
+            lastTime = null;
+            rafId = requestAnimationFrame(tick);
+          }
+        },
+      };
+    }
+
+    // Apple's exact momentum projection function (§6)
+    function projectMomentum(velocityPxPerSec, decelerationRate = 0.998) {
+      return (velocityPxPerSec / 1000) * decelerationRate / (1 - decelerationRate);
+    }
+
+    // Apple's progressive rubber-banding function (§9)
+    function rubberband(overshoot, dimension, constant = 0.55) {
+      return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+    }
+
+    // =========================================================================
+    // 3. SEGMENTED NAV SPRING PILL & VIEW SWITCHING
+    // =========================================================================
+    const navPill = document.getElementById("nav-pill");
+    const navBtns = Array.from(document.querySelectorAll(".segmented-btn"));
+    const pillX = createSpring(0, {
+      damping: 0.92,
+      response: 0.32,
+      onUpdate: (x) => { navPill.style.transform = `translate3d(${x}px, 0, 0)`; },
+    });
+    const pillW = createSpring(90, {
+      damping: 0.95,
+      response: 0.32,
+      onUpdate: (w) => { navPill.style.width = `${w}px`; },
+    });
+
+    function moveNavPill(btn, immediate = false) {
+      const x = btn.offsetLeft - 4;
+      const w = btn.offsetWidth;
+      if (immediate) {
+        pillX.setImmediate(x);
+        pillW.setImmediate(w);
+      } else {
+        pillX.animateTo(x);
+        pillW.animateTo(w);
+      }
+    }
+
+    function switchView(viewName) {
+      STATE.activeView = viewName;
+      document.querySelectorAll(".view-panel").forEach((el) => el.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+
+      navBtns.forEach((btn) => {
+        const active = btn.dataset.view === viewName;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) moveNavPill(btn);
+      });
+
+      if (viewName === "simulator") updateSimulator();
+    }
+
+    navBtns.forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+    window.addEventListener("resize", () => {
+      const activeBtn = navBtns.find((b) => b.dataset.view === STATE.activeView);
+      if (activeBtn) moveNavPill(activeBtn, true);
+    });
+
+    // =========================================================================
+    // 4. SWIPEABLE GLASS-BOX TRACE DRAWER (Pointer Events + Velocity Handoff)
+    // =========================================================================
+    const traceDrawer = document.getElementById("trace-drawer");
+    const traceScrim = document.getElementById("trace-scrim");
+    let drawerIsOpen = false;
+    const closedOffset = () => Math.max(480, traceDrawer.offsetWidth + 32);
+
+    const drawerSpring = createSpring(520, {
+      damping: 0.84,
+      response: 0.34,
+      onUpdate: (x) => {
+        traceDrawer.style.transform = `translate3d(${x}px, 0, 0)`;
+      },
+    });
+
+    function openTraceDrawer(resp = null) {
+      if (resp) renderTraceContent(resp);
+      drawerIsOpen = true;
+      traceScrim.classList.add("open");
+      drawerSpring.animateTo(0);
+    }
+
+    function closeTraceDrawer(releaseVel = 0) {
+      drawerIsOpen = false;
+      traceScrim.classList.remove("open");
+      drawerSpring.animateTo(closedOffset(), releaseVel);
+    }
+
+    document.getElementById("open-trace-top").addEventListener("click", () => openTraceDrawer(STATE.lastResponse));
+    document.getElementById("close-trace-btn").addEventListener("click", () => closeTraceDrawer());
+    traceScrim.addEventListener("click", () => closeTraceDrawer());
+
+    // 1:1 Pointer drag on drawer with rubber-banding & momentum projection
+    let dragging = false;
+    let startX = 0;
+    let startDrawerX = 0;
+    let samples = [];
+
+    traceDrawer.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, pre, code")) return;
+      dragging = true;
+      traceDrawer.setPointerCapture(e.pointerId);
+      startX = e.clientX;
+      startDrawerX = drawerSpring.getValue();
+      samples = [{ x: e.clientX, t: performance.now() }];
+    });
+
+    traceDrawer.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      let nextX = startDrawerX + dx;
+      if (nextX < 0) {
+        // Rubber-band past the left open boundary (§9)
+        nextX = -rubberband(Math.abs(nextX), traceDrawer.offsetWidth, 0.45);
+      }
+      drawerSpring.setImmediate(nextX);
+      const now = performance.now();
+      samples.push({ x: e.clientX, t: now });
+      if (samples.length > 6) samples.shift();
+    });
+
+    traceDrawer.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { traceDrawer.releasePointerCapture(e.pointerId); } catch (_) {}
+      let vel = 0;
+      if (samples.length >= 2) {
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        const dt = Math.max(1, last.t - first.t) / 1000;
+        vel = (last.x - first.x) / dt;
+      }
+      const currentX = drawerSpring.getValue();
+      const projected = currentX + projectMomentum(vel, 0.992);
+      if (projected > traceDrawer.offsetWidth * 0.35 || vel > 450) {
+        closeTraceDrawer(vel);
+      } else {
+        drawerSpring.animateTo(0, vel);
+      }
+    });
+
+    // =========================================================================
+    // 5. DASHBOARD RENDERING (KPIs + 4 CHARTS + ETL AUDIT)
+    // =========================================================================
+    function chartColors() {
+      const isDark = document.documentElement.classList.contains("dark");
+      return {
+        grid: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
+        tick: isDark ? "#A1A1A6" : "#6E6E73",
+      };
+    }
+
+    function renderChart(canvasId, spec) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      if (STATE.charts[canvasId]) STATE.charts[canvasId].destroy();
+
+      const palette = ["#0071E3", "#5E5CE6", "#34C759", "#FF9F0A", "#AF52DE", "#32ADE6"];
+      const cols = chartColors();
+      const kind = spec.chart_kind;
+      const isHorizontal = kind === "horizontal_bar";
+      const chartType = isHorizontal ? "bar" : (kind === "bar_line" ? "bar" : kind);
+
+      const datasets = spec.datasets.map((ds, idx) => {
+        const baseColor = ds.color || palette[idx % palette.length];
+        if (chartType === "line" || (kind === "bar_line" && idx === 1)) {
+          return {
+            type: "line",
+            label: ds.label,
+            data: ds.data,
+            borderColor: baseColor,
+            backgroundColor: baseColor + "22",
+            fill: idx === 0 && kind === "line",
+            tension: 0.35,
+            borderWidth: 2.5,
+            pointRadius: 3.5,
+            pointHoverRadius: 6,
+          };
+        }
+        if (chartType === "doughnut") {
+          return {
+            label: ds.label,
+            data: ds.data,
+            backgroundColor: palette.slice(0, ds.data.length),
+            borderWidth: 0,
+          };
+        }
+        return {
+          label: ds.label,
+          data: ds.data,
+          backgroundColor: ds.data.map((val) => (val < 0 ? "#FF3B30CC" : baseColor + "D9")),
+          borderRadius: 8,
+          maxBarThickness: 36,
+        };
+      });
+
+      STATE.charts[canvasId] = new Chart(canvas.getContext("2d"), {
+        type: chartType,
+        data: { labels: spec.labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: isHorizontal ? "y" : "x",
+          plugins: {
+            legend: {
+              display: datasets.length > 1 || chartType === "doughnut",
+              labels: { color: cols.tick, boxWidth: 10, usePointStyle: true },
+            },
+          },
+          scales: chartType === "doughnut" ? {} : {
+            x: { grid: { display: isHorizontal, color: cols.grid }, ticks: { color: cols.tick, font: { size: 11 } } },
+            y: { grid: { display: !isHorizontal, color: cols.grid }, ticks: { color: cols.tick, font: { size: 11 } } },
+          },
+        },
+      });
+    }
+
+    function renderDashboard() {
+      const d = STATE.dashboard;
+      const k = d.kpis;
+      const diag = d.diagnosis;
+
+      const kpiCards = [
+        {
+          label: "Total Revenue",
+          value: fmtUSD(k.total_revenue),
+          meta: `Gross Margin ${k.gross_margin_pct}%`,
+          pill: `${k.mom_revenue_change_pct > 0 ? "+" : ""}${k.mom_revenue_change_pct}% MoM`,
+          pillStyle: k.mom_revenue_change_pct < 0 ? "background: var(--danger-soft); color: var(--danger);" : "background: var(--success-soft); color: var(--success);",
+        },
+        {
+          label: "Completed Orders",
+          value: fmtInt(k.total_orders),
+          meta: `${fmtInt(k.total_units_sold)} units shipped`,
+          pill: `${diag.deltas.orders_delta} last mo`,
+          pillStyle: "background: var(--warning-soft); color: var(--warning);",
+        },
+        {
+          label: "Customers",
+          value: fmtInt(k.total_customers),
+          meta: `${k.repeat_rate_pct}% repeat rate`,
+          pill: `${k.inactive_customers_count} inactive`,
+          pillStyle: "background: var(--accent-soft); color: var(--accent);",
+        },
+        {
+          label: "Average Order Value",
+          value: fmtUSD(k.average_order_value),
+          meta: `Avg discount ${k.avg_discount_pct}%`,
+          pill: `${diag.deltas.aov_delta_pct}% MoM`,
+          pillStyle: "background: var(--danger-soft); color: var(--danger);",
+        },
+      ];
+
+      document.getElementById("kpi-grid").innerHTML = kpiCards.map((c) => `
+        <div class="glass-card p-5 apple-pressable">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="type-micro" style="color: var(--text-tertiary);">${c.label}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums" style="${c.pillStyle}">${c.pill}</span>
+          </div>
+          <div class="type-kpi">${escapeHTML(c.value)}</div>
+          <p class="text-xs mt-1.5" style="color: var(--text-secondary);">${escapeHTML(c.meta)}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("anomaly-period").textContent = `${diag.baseline_month} → ${diag.target_month}`;
+      document.getElementById("anomaly-headline").textContent =
+        `Revenue fell ${fmtUSD(Math.abs(diag.deltas.revenue_delta))} (${diag.deltas.revenue_delta_pct}%) in ${diag.target_month} vs. ${diag.baseline_month}.`;
+      document.getElementById("anomaly-subtext").textContent =
+        `Driven by ${diag.deltas.orders_delta} fewer orders (${fmtUSD(diag.deltas.volume_effect_usd)} volume impact), ${fmtUSD(diag.deltas.aov_delta)} lower AOV (${fmtUSD(diag.deltas.aov_effect_usd)}), and steeper declines in ${diag.category_deltas[0].category}.`;
+
+      renderChart("chart-monthly", d.charts.monthly_revenue);
+      renderChart("chart-category", d.charts.revenue_by_category);
+      renderChart("chart-products", d.charts.top_products);
+      renderChart("chart-customers", d.charts.customer_sales_trend);
+
+      // ETL Quality table
+      const q = d.data_quality;
+      document.getElementById("etl-summary-pill").textContent =
+        `${fmtInt(q.summary.total_clean_rows)} / ${fmtInt(q.summary.total_raw_rows)} Clean Rows`;
+      document.getElementById("etl-table-body").innerHTML = q.tables.map((t) => `
+        <tr>
+          <td class="py-2.5 pr-4 font-semibold">${escapeHTML(t.table_name)}</td>
+          <td class="py-2.5 px-3 text-right">${fmtInt(t.raw_rows)}</td>
+          <td class="py-2.5 px-3 text-right font-semibold" style="color: var(--success);">${fmtInt(t.clean_rows)}</td>
+          <td class="py-2.5 px-3 text-right">${t.duplicates_removed}</td>
+          <td class="py-2.5 px-3 text-right">${t.nulls_imputed}</td>
+          <td class="py-2.5 px-3 text-right" style="color: ${t.quarantined_rows > 0 ? 'var(--danger)' : 'inherit'};">${t.quarantined_rows}</td>
+          <td class="py-2.5 pl-4 text-xs" style="color: var(--text-secondary);">${escapeHTML(t.notes)}</td>
+        </tr>
+      `).join("");
+
+      // Top Customers table
+      document.getElementById("top-customers-body").innerHTML = d.customers.top_customers.slice(0, 8).map((c) => `
+        <tr>
+          <td class="py-2 pr-3 font-medium">${escapeHTML(c.name)} <span class="text-xs" style="color: var(--text-tertiary);">(${escapeHTML(c.segment)})</span></td>
+          <td class="py-2 px-2 text-xs" style="color: var(--text-secondary);">${escapeHTML(c.region)}</td>
+          <td class="py-2 px-2 text-right">${c.order_count}</td>
+          <td class="py-2 pl-2 text-right font-semibold">${fmtUSD(c.total_spent)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("winback-hint").textContent =
+        `Target ${d.customers.summary.inactive_customers_count} inactive accounts (60+ days since last order)`;
+      document.getElementById("llm-status-pill").textContent = STATE.apiAvailable
+        ? `Live FastAPI • ${d.llm.model}`
+        : "Offline sample snapshot • October 2026";
+    }
+
+    // =========================================================================
+    // 6. AI ANALYST CHAT + DYNAMIC CHART + GLASS-BOX TRACE
+    // =========================================================================
+    function localFallbackAsk(question) {
+      const cached = STATE.qaCache[question];
+      if (cached) {
+        return {
+          ...cached,
+          question,
+          llm_metadata: {
+            ...cached.llm_metadata,
+            provider: "Bundled sample snapshot",
+            model: "October 2026 cached demo response",
+            mode: "offline_snapshot",
+            llm_called: false,
+            fallback_used: true,
+          },
+        };
+      }
+      return {
+        question,
+        supported: false,
+        intent: "api_unavailable",
+        answer: "The live API is unavailable, so this question was not run against SQLite. Reconnect to PulseBI and try again.",
+        insights: [], data: {}, chart: null,
+        grounding: { score_pct: 100, verified_numbers: 0, total_numbers_checked: 0, unverified_numbers: [], status: "no_numeric_claims" },
+        trace: [],
+        llm_metadata: { provider: "API unavailable", model: "none", mode: "offline", llm_called: false, fallback_used: true },
+      };
+    }
+
+    async function askAnalyst(question) {
+      const trimmed = question.trim();
+      if (!trimmed) return;
+      switchView("analyst");
+
+      try {
+        const r = await fetch("/api/agent/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: trimmed, include_trace: true }),
+        });
+        if (!r.ok) throw new Error(`Analyst API returned HTTP ${r.status}`);
+        resp = await r.json();
+      } catch (_) {
+        resp = localFallbackAsk(trimmed);
+      }
+
+      STATE.lastResponse = resp;
+      appendAnalystCard(trimmed, resp);
+      renderTraceContent(resp);
+    }
+
+    let dynamicChartCounter = 0;
+    function appendAnalystCard(question, resp) {
+      const thread = document.getElementById("analyst-thread");
+      const cardId = "ans-" + (++dynamicChartCounter);
+      const chartCanvasId = resp.chart ? ("dyn-chart-" + dynamicChartCounter) : null;
+
+      const g = resp.grounding;
+      const badgeStyle = !resp.supported
+        ? "background: var(--danger-soft); color: var(--danger);"
+        : (g.score_pct >= 99 ? "background: var(--success-soft); color: var(--success);" : "background: var(--warning-soft); color: var(--warning);");
+      const badgeText = !resp.supported
+        ? (resp.intent === "api_unavailable" ? "API Unavailable" : "Out-of-Scope Guardrail")
+        : `${g.score_pct}% Grounded • ${g.verified_numbers}/${g.total_numbers_checked} figures verified`;
+
+      const insightsHtml = (resp.insights || []).length
+        ? `<div class="space-y-1.5 pt-2 border-t" style="border-color: var(--glass-hairline);">
+             <p class="type-micro" style="color: var(--text-tertiary);">AI-Generated Grounded Insights</p>
+             <ul class="space-y-1 text-sm" style="color: var(--text-secondary);">
+               ${resp.insights.map((ins) => `<li class="flex gap-2"><span style="color: var(--accent);">•</span><span>${escapeHTML(ins)}</span></li>`).join("")}
+             </ul>
+           </div>`
+        : "";
+
+      const chartHtml = chartCanvasId
+        ? `<div class="pt-3 border-t" style="border-color: var(--glass-hairline);">
+             <div class="flex items-center justify-between mb-2">
+               <p class="text-xs font-semibold">${escapeHTML(resp.chart.title)}</p>
+               <span class="text-[11px]" style="color: var(--text-tertiary);">Dynamic Chart • ${escapeHTML(resp.chart.source_metric)}</span>
+             </div>
+             <div class="relative h-60"><canvas id="${chartCanvasId}"></canvas></div>
+           </div>`
+        : "";
+
+      const card = document.createElement("article");
+      card.id = cardId;
+      card.className = "glass-card p-5 space-y-3";
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-sm font-bold" style="color: var(--accent);">“${escapeHTML(question)}”</p>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full tabular-nums" style="${badgeStyle}">${badgeText}</span>
+            <button type="button" class="inspect-trace-btn apple-pressable text-xs font-semibold px-3 py-1 rounded-full border"
+                    style="background: var(--glass-surface-strong); border-color: var(--glass-hairline);">
+              Inspect Trace (${(resp.trace || []).length})
+            </button>
+          </div>
+        </div>
+          <p class="text-sm sm:text-[15px] leading-relaxed">${escapeHTML(resp.answer)}</p>
+        ${insightsHtml}
+        ${chartHtml}
+      `;
+
+      thread.prepend(card);
+      card.querySelector(".inspect-trace-btn").addEventListener("click", () => openTraceDrawer(resp));
+
+      if (chartCanvasId && resp.chart) {
+        requestAnimationFrame(() => renderChart(chartCanvasId, resp.chart));
+      }
+    }
+
+    function renderTraceContent(resp) {
+      const body = document.getElementById("trace-drawer-body");
+      if (!resp) return;
+      const g = resp.grounding;
+      const steps = resp.trace || [];
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl border space-y-1.5" style="background: var(--glass-surface); border-color: var(--glass-hairline);">
+          <div class="flex items-center justify-between">
+            <span class="type-micro" style="color: var(--text-tertiary);">Numerical Grounding Audit</span>
+            <span class="text-xs font-bold tabular-nums" style="color: var(--success);">${escapeHTML(g.score_pct)}% Verified</span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary);">
+            Intent: <strong>${escapeHTML(resp.intent)}</strong> • Checked ${escapeHTML(g.total_numbers_checked)} numeric claims against tool payloads (${escapeHTML(g.unverified_numbers.length)} unverified).
+          </p>
+          <p class="text-[11px]" style="color: var(--text-tertiary);">
+            Engine: ${escapeHTML(resp.llm_metadata.provider)} (${escapeHTML(resp.llm_metadata.model)})
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <p class="type-micro" style="color: var(--text-tertiary);">Controlled Tool Execution (${steps.length} Steps)</p>
+          ${steps.length === 0
+            ? `<div class="p-4 rounded-2xl text-xs" style="background: var(--danger-soft); color: var(--danger);">No database tools were executed for this response.</div>`
+            : steps.map((s) => `
+              <div class="p-4 rounded-2xl border space-y-2" style="background: var(--glass-surface); border-color: var(--glass-hairline);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold font-mono" style="color: var(--accent);">Step ${escapeHTML(s.step)}: ${escapeHTML(s.tool)}()</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full tabular-nums" style="background: var(--success-soft); color: var(--success);">${escapeHTML(s.duration_ms)} ms</span>
+                </div>
+                <p class="text-xs" style="color: var(--text-secondary);">${escapeHTML(s.summary)}</p>
+                <pre class="text-[11px] font-mono p-2.5 rounded-xl overflow-x-auto" style="background: rgba(120,120,128,0.10); color: var(--text-tertiary);">args: ${escapeHTML(JSON.stringify(s.arguments))}</pre>
+              </div>
+            `).join("")}
+        </div>
+      `;
+    }
+
+    document.getElementById("analyst-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("analyst-input");
+      if (input.value.trim()) {
+        askAnalyst(input.value);
+        input.value = "";
+      }
+    });
+
+    document.querySelectorAll(".prompt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => askAnalyst(chip.dataset.q));
+    });
+
+    document.getElementById("cta-investigate-drop").addEventListener("click", () => askAnalyst("Why did revenue decline last month?"));
+    document.getElementById("banner-run-root-cause").addEventListener("click", () => askAnalyst("Why did revenue decline last month?"));
+    document.getElementById("cta-open-simulator").addEventListener("click", () => switchView("simulator"));
+
+    // =========================================================================
+    // 7. WHAT-IF REVENUE RECOVERY SIMULATOR (Real SQLite Baseline)
+    // =========================================================================
+    function computeSimulation(volPct, aovPct, winPct, discPp) {
+      const diag = STATE.dashboard.diagnosis;
+      const curr = diag.target;
+      const prev = diag.baseline;
+      const inactiveCnt = STATE.dashboard.customers.summary.inactive_customers_count;
+
+      const baseOrders = curr.orders;
+      const baseRev = curr.revenue;
+      const baseProfit = curr.profit;
+      const baseMargin = baseRev > 0 ? baseProfit / baseRev : 0.58;
+      const exactBaseAov = baseOrders > 0 ? baseRev / baseOrders : curr.aov;
+
+      const winbackOrders = Math.round(inactiveCnt * (winPct / 100));
+      const projOrders = Math.round(baseOrders * (1 + volPct / 100)) + winbackOrders;
+      const projAov = exactBaseAov * (1 + aovPct / 100) * (1 + discPp / 100);
+      const projRev = Math.round(projOrders * projAov * 100) / 100;
+      const incRev = Math.round((projRev - baseRev) * 100) / 100;
+      const projMargin = Math.min(0.85, baseMargin + (discPp / 100) * 0.65);
+      const projProfit = Math.round(projRev * projMargin * 100) / 100;
+      const incProfit = Math.round((projProfit - baseProfit) * 100) / 100;
+      const gap = Math.max(0.01, prev.revenue - baseRev);
+      const recoveryPct = Math.round((incRev / gap) * 1000) / 10;
+
+      return { baseRev, prevRev: prev.revenue, projRev, incRev, projProfit, incProfit, projAov, projOrders, winbackOrders, recoveryPct };
+    }
+
+    function updateSimulator() {
+      const vol = parseFloat(document.getElementById("sl-vol").value);
+      const aov = parseFloat(document.getElementById("sl-aov").value);
+      const win = parseFloat(document.getElementById("sl-win").value);
+      const disc = parseFloat(document.getElementById("sl-disc").value);
+
+      document.getElementById("val-vol").textContent = (vol >= 0 ? "+" : "") + vol + "%";
+      document.getElementById("val-aov").textContent = (aov >= 0 ? "+" : "") + aov + "%";
+      document.getElementById("val-win").textContent = win + "%";
+      document.getElementById("val-disc").textContent = "-" + disc + " pp";
+
+      const sim = computeSimulation(vol, aov, win, disc);
+      document.getElementById("sim-proj-rev").textContent = fmtUSD(sim.projRev);
+      document.getElementById("sim-rev-delta").textContent = `${sim.incRev >= 0 ? "+" : ""}${fmtUSD(sim.incRev)} vs. Oct 2026`;
+      document.getElementById("sim-rev-delta").style.color = sim.incRev >= 0 ? "var(--success)" : "var(--danger)";
+      document.getElementById("sim-inc-profit").textContent = `${sim.incProfit >= 0 ? "+" : ""}${fmtUSD(sim.incProfit)}`;
+      document.getElementById("sim-proj-aov").textContent = `Projected AOV: ${fmtUSD(sim.projAov)}`;
+      document.getElementById("sim-gap-pct").textContent = `${sim.recoveryPct}%`;
+      document.getElementById("sim-orders-out").textContent = `${sim.projOrders} orders (+${sim.winbackOrders} win-back)`;
+
+      renderChart("chart-simulator", {
+        chart_kind: "bar",
+        labels: ["Oct 2026 Actual", "Simulated Recovery", "Sep 2026 Prior Peak"],
+        datasets: [{ label: "Monthly Revenue ($)", data: [sim.baseRev, sim.projRev, sim.prevRev], color: "#0071E3" }],
+      });
+    }
+
+    ["sl-vol", "sl-aov", "sl-win", "sl-disc"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateSimulator);
+    });
+
+    document.querySelectorAll(".sim-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("sl-vol").value = btn.dataset.vol;
+        document.getElementById("sl-aov").value = btn.dataset.aov;
+        document.getElementById("sl-win").value = btn.dataset.win;
+        document.getElementById("sl-disc").value = btn.dataset.disc;
+        updateSimulator();
+      });
+    });
+
+    // =========================================================================
+    // 8. READ-ONLY SQL GUARDRAIL TESTER
+    // =========================================================================
+    async function runSqlTest(sql) {
+      const out = document.getElementById("sql-output");
+      
+      try {
+        const r = await fetch("/api/data/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sql, max_rows: 20 }),
+        });
+        const data = await r.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        out.style.color = r.ok ? "var(--success)" : "var(--danger)";
+        return;
+      } catch (_) {}
+      // Local guardrail preview matching backend DatabaseManager.validate_readonly_sql
+      const upper = sql.trim().toUpperCase();
+      if (/\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE)\b/.test(upper) || sql.includes("--") || sql.replace(/;\s*$/, "").includes(";")) {
+        out.textContent = JSON.stringify({
+          error: {
+            code: "UNSAFE_SQL_QUERY",
+            message: "Blocked by read-only SQL guardrail: only single-statement SELECT queries are permitted.",
+          },
+        }, null, 2);
+        out.style.color = "var(--danger)";
+      } else {
+        const cats = STATE.dashboard.charts.revenue_by_category;
+        const rows = cats.labels.map((cat, idx) => ({
+          category: cat,
+          revenue_usd: cats.datasets[0].data[idx],
+        }));
+        out.textContent = JSON.stringify({ status: "ok", row_count: rows.length, rows }, null, 2);
+        out.style.color = "var(--success)";
+      }
+    }
+
+    document.getElementById("btn-run-sql").addEventListener("click", () => {
+      runSqlTest(document.getElementById("sql-editor").value);
+    });
+    document.getElementById("btn-test-injection").addEventListener("click", () => {
+      const bad = "DROP TABLE orders; -- destructive test";
+      document.getElementById("sql-editor").value = bad;
+      runSqlTest(bad);
+    });
+
+    // =========================================================================
+    // 9. THEME TOGGLE & INITIAL BOOTSTRAP
+    // =========================================================================
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    function setRuntimeStatus(state, label, detail) {
+      const badge = document.getElementById("runtime-badge");
+      badge.dataset.state = state;
+      document.getElementById("runtime-status-label").textContent = label;
+      document.getElementById("runtime-status-detail").textContent = detail;
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const toDark = !root.classList.contains("dark");
+      root.classList.toggle("dark", toDark);
+      root.classList.toggle("light", !toDark);
+      themeIcon.textContent = toDark ? "☀" : "☾";
+      try { localStorage.setItem("pulsebi-theme", toDark ? "dark" : "light"); } catch (_) {}
+      renderDashboard();
+      if (STATE.activeView === "simulator") updateSimulator();
+    });
+
+    async function init() {
+      try {
+        if (localStorage.getItem("pulsebi-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.documentElement.classList.remove("light");
+          themeIcon.textContent = "☀";
+        }
+      } catch (_) {}
+
+      
+      try {
+        const r = await fetch("/api/dashboard");
+        if (r.ok) {
+          STATE.dashboard = await r.json();
+          STATE.apiAvailable = true;
+          setRuntimeStatus("live", "Live", "FastAPI · SQLite");
+        } else {
+          throw new Error(`Dashboard API returned HTTP ${r.status}`);
+        }
+      } catch (_) {
+        setRuntimeStatus("offline", "Snapshot", "Oct 2026");
+      }
+
+      renderDashboard();
+      const firstBtn = navBtns[0];
+      if (firstBtn) moveNavPill(firstBtn, true);
+      drawerSpring.setImmediate(closedOffset());
+      // Seed with a live result when available; label the static cache explicitly offline.
+      let flagship = null;
+      if (STATE.apiAvailable) {
+        try {
+          const response = await fetch("/api/agent/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: "Why did revenue decline last month?", include_trace: true }),
+          });
+          if (response.ok) flagship = await response.json();
+        } catch (_) {}
+      }
+      if (!flagship) flagship = localFallbackAsk("Why did revenue decline last month?");
+      if (flagship) {
+        STATE.lastResponse = flagship;
+        appendAnalystCard("Why did revenue decline last month?", flagship);
+        renderTraceContent(flagship);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

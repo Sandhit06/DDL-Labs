@@ -1,0 +1,263 @@
+customer_id,name,email,region,segment,signup_date
+CUST-0001,Vikram Kowalski,vikram.kowalski.1@example.com,North America,Consumer,2025-01-15
+CUST-0002,Noah Kowalski,noah.kowalski.2@example.com,Europe,Pro,2024-08-29
+CUST-0003,Julian Bennett,julian.bennett.3@example.com,North America,Consumer,2025-01-25
+CUST-0004,Daniel Hayes,daniel.hayes.4@example.com,North America,Consumer,2026-03-28
+CUST-0005,Marcus Gupta,,North America,Consumer,2025-03-12
+CUST-0006,Sana Patel,sana.patel.6@example.com,Asia-Pacific,Consumer,2025-08-07
+CUST-0007,Oliver Brooks,oliver.brooks.7@example.com,North America,Enterprise,2025-05-11
+CUST-0008,Sophia Martinez,sophia.martinez.8@example.com,North America,Consumer,2025-05-19
+CUST-0009,Hannah Brooks,hannah.brooks.9@example.com,Asia-Pacific,Pro,2025-12-02
+CUST-0010,Sophia Okafor,sophia.okafor.10@example.com,North America,Consumer,2026-03-06
+CUST-0011,Hannah Kim,hannah.kim.11@example.com,Europe,Pro,2024-07-17
+CUST-0012,Elena Alvarez,elena.alvarez.12@example.com,  north america ,Enterprise,2025-01-25
+CUST-0013,Tessa Kowalski,tessa.kowalski.13@example.com,North America,Consumer,2025-06-09
+CUST-0014,Priya Kim,priya.kim.14@example.com,North America,Consumer,2026-05-20
+CUST-0015,Clara Martinez,clara.martinez.15@example.com,Europe,Consumer,2026-06-17
+CUST-0016,Zara Thompson,zara.thompson.16@example.com,Europe,Consumer,2026-03-18
+CUST-0017,Marcus Gupta,marcus.gupta.17@example.com,North America,Consumer,2026-07-27
+CUST-0018,Caleb Chen,caleb.chen.18@example.com,North America,Consumer,2025-04-20
+CUST-0019,Rohan Brooks,rohan.brooks.19@example.com,North America,Enterprise,2026-01-02
+CUST-0020,Arjun Sullivan,arjun.sullivan.20@example.com,,Consumer,2026-03-21
+CUST-0021,Mateo Singh,mateo.singh.21@example.com,North America,Consumer,2025-12-27
+CUST-0022,Kavya Brooks,kavya.brooks.22@example.com,Asia-Pacific,Consumer,2026-01-19
+CUST-0023,Rohan Kim,rohan.kim.23@example.com,North America,Enterprise,2025-11-04
+CUST-0024,Nadia Martinez,nadia.martinez.24@example.com,Asia-Pacific,Pro,2024-11-04
+CUST-0025,Vikram Thompson,vikram.thompson.25@example.com,Asia-Pacific,Consumer,2024-08-05
+CUST-0026,Rohan Okafor,rohan.okafor.26@example.com,Europe,Consumer,2025-02-13
+CUST-0027,Kavya Patel,kavya.patel.27@example.com,Europe,Consumer,2025-12-02
+CUST-0028,  Caleb Brooks  ,caleb.brooks.28@example.com,Asia-Pacific,Consumer,2025-03-28
+CUST-0029,Emma Thompson,emma.thompson.29@example.com,Europe,Enterprise,2026-06-07
+CUST-0030,Lucas Foster,lucas.foster.30@example.com,Asia-Pacific,Consumer,2024-09-17
+CUST-0031,Tessa Reddy,tessa.reddy.31@example.com,Asia-Pacific,Consumer,2024-12-21
+CUST-0032,Noah Kim,noah.kim.32@example.com,Asia-Pacific,Consumer,2026-08-07
+CUST-0033,Clara Foster,clara.foster.33@example.com,Latin America,Consumer,2025-10-14
+CUST-0034,Aarav Kowalski,aarav.kowalski.34@example.com,Latin America,Pro,2025-04-11
+CUST-0035,Zara Chen,zara.chen.35@example.com,North America,Consumer,2024-08-20
+CUST-0036,Liam Reyes,liam.reyes.36@example.com,Asia-Pacific,Enterprise,2025-11-28
+CUST-0037,Caleb Singh,caleb.singh.37@example.com,North America,Consumer,2025-12-15
+CUST-0038,Priya Brooks,priya.brooks.38@example.com,Europe,Consumer,2025-01-03
+CUST-0039,Clara Gupta,clara.gupta.39@example.com,Asia-Pacific,Pro,2026-06-01
+CUST-0040,Ananya Okafor,ananya.okafor.40@example.com,Latin America,Consumer,2025-08-23
+CUST-0041,Arjun Foster,arjun.foster.41@example.com,Europe,Consumer,2024-08-05
+CUST-0042,Oliver Patel,oliver.patel.42@example.com,Europe,Consumer,2025-01-12
+CUST-0043,Aarav Martinez,aarav.martinez.43@example.com,Asia-Pacific,Consumer,2024-08-09
+CUST-0044,Arjun Chen,arjun.chen.44@example.com,Asia-Pacific,Consumer,2025-01-30
+CUST-0045,Lucas Reyes,lucas.reyes.45@example.com,North America,Consumer,2026-01-06
+CUST-0046,Julian Reyes,julian.reyes.46@example.com,North America,Consumer,2025-07-22
+CUST-0047,Ethan Kowalski,ethan.kowalski.47@example.com,North America,Consumer,2025-08-08
+CUST-0048,Emma Sharma,emma.sharma.48@example.com,Asia-Pacific,Consumer,2026-04-01
+CUST-0049,Vikram Kowalski,vikram.kowalski.49@example.com,North America,Pro,2026-08-29
+CUST-0050,Tessa Kowalski,tessa.kowalski.50@example.com,North America,Consumer,2025-09-03
+CUST-0051,Noah Bennett,noah.bennett.51@example.com,North America,Consumer,2024-08-17
+CUST-0052,Mateo Gupta,mateo.gupta.52@example.com,North America,Consumer,2025-12-06
+CUST-0053,Owen Patel,owen.patel.53@example.com,Latin America,Enterprise,2025-01-29
+CUST-0054,Priya Bennett,priya.bennett.54@example.com,Europe,Consumer,2025-07-16
+CUST-0055,Arjun Chen,arjun.chen.55@example.com,North America,Consumer,2025-07-05
+CUST-0056,Lucas Sharma,lucas.sharma.56@example.com,North America,Pro,2026-06-19
+CUST-0057,Sana Gupta,sana.gupta.57@example.com,Europe,Consumer,2024-12-12
+CUST-0058,Ananya Nakamura,ananya.nakamura.58@example.com,Latin America,Consumer,2025-12-08
+CUST-0059,Maya Sullivan,maya.sullivan.59@example.com,North America,Consumer,2025-10-28
+CUST-0060,Clara Foster,clara.foster.60@example.com,North America,Enterprise,2024-08-22
+CUST-0061,Tessa Thompson,tessa.thompson.61@example.com,North America,Consumer,2025-01-27
+CUST-0062,Rohan Kowalski,rohan.kowalski.62@example.com,Latin America,Consumer,2026-01-14
+CUST-0063,Hannah Chen,hannah.chen.63@example.com,Europe,Consumer,2026-01-19
+CUST-0064,Julian Foster,julian.foster.64@example.com,North America,Consumer,2026-04-17
+CUST-0065,Marcus Sullivan,marcus.sullivan.65@example.com,North America,Consumer,2026-04-19
+CUST-0066,Vikram Reddy,vikram.reddy.66@example.com,Europe,Enterprise,2024-08-14
+CUST-0067,Aarav Sharma,aarav.sharma.67@example.com,Europe,Consumer,2024-09-11
+CUST-0068,Liam Gupta,liam.gupta.68@example.com,North America,Consumer,2025-05-24
+CUST-0069,Arjun Martinez,arjun.martinez.69@example.com,Asia-Pacific,Consumer,2024-11-09
+CUST-0070,Mateo Gupta,mateo.gupta.70@example.com,Asia-Pacific,Consumer,2026-04-01
+CUST-0071,Daniel Patel,daniel.patel.71@example.com,Europe,Consumer,2026-04-11
+CUST-0072,Sophia Singh,sophia.singh.72@example.com,North America,Pro,2026-07-01
+CUST-0073,Kavya Singh,kavya.singh.73@example.com,North America,Consumer,2026-06-05
+CUST-0074,Oliver Nakamura,oliver.nakamura.74@example.com,Europe,Pro,2025-10-31
+CUST-0075,Nadia Brooks,nadia.brooks.75@example.com,Latin America,Pro,2024-09-03
+CUST-0076,Vikram Bennett,vikram.bennett.76@example.com,Asia-Pacific,Consumer,2025-05-08
+CUST-0077,Caleb Singh,caleb.singh.77@example.com,Europe,Consumer,2026-06-30
+CUST-0078,Mateo Gupta,mateo.gupta.78@example.com,Asia-Pacific,Consumer,2024-09-23
+CUST-0079,Liam Singh,liam.singh.79@example.com,Europe,Pro,2026-01-18
+CUST-0080,Kavya Singh,kavya.singh.80@example.com,Europe,Consumer,2025-06-09
+CUST-0081,Arjun Chen,arjun.chen.81@example.com,Asia-Pacific,Consumer,2025-02-11
+CUST-0082,Elena Kowalski,elena.kowalski.82@example.com,North America,Consumer,2025-07-22
+CUST-0083,Hannah Singh,hannah.singh.83@example.com,Latin America,Consumer,2024-11-14
+CUST-0084,Sana Thompson,sana.thompson.84@example.com,Asia-Pacific,Consumer,2026-06-25
+CUST-0085,Clara Sullivan,clara.sullivan.85@example.com,Asia-Pacific,Consumer,2026-04-17
+CUST-0086,Tessa Alvarez,tessa.alvarez.86@example.com,North America,Pro,2024-09-19
+CUST-0087,Rohan Chen,rohan.chen.87@example.com,Asia-Pacific,Consumer,2025-09-15
+CUST-0088,Chloe Reddy,chloe.reddy.88@example.com,Asia-Pacific,Pro,2025-01-15
+CUST-0089,Aarav Nakamura,aarav.nakamura.89@example.com,North America,Consumer,2024-08-11
+CUST-0090,Caleb Brooks,caleb.brooks.90@example.com,North America,Consumer,2026-04-27
+CUST-0091,Owen Gupta,owen.gupta.91@example.com,North America,Consumer,2025-02-23
+CUST-0092,Priya Morales,priya.morales.92@example.com,Latin America,Consumer,2024-09-20
+CUST-0093,Hannah Bennett,hannah.bennett.93@example.com,North America,Pro,2025-08-21
+CUST-0094,Hannah Foster,hannah.foster.94@example.com,North America,Pro,2024-12-12
+CUST-0095,Lucas Chen,lucas.chen.95@example.com,Asia-Pacific,Consumer,2025-12-04
+CUST-0096,Elena Nakamura,elena.nakamura.96@example.com,North America,Consumer,2026-04-12
+CUST-0097,Clara Sullivan,clara.sullivan.97@example.com,Europe,Consumer,2024-10-06
+CUST-0098,Meera Reddy,meera.reddy.98@example.com,Europe,Consumer,2025-05-01
+CUST-0099,Rohan Reddy,rohan.reddy.99@example.com,Europe,Consumer,2026-04-12
+CUST-0100,Rohan Thompson,rohan.thompson.100@example.com,Europe,Consumer,2025-12-14
+CUST-0101,Owen Patel,owen.patel.101@example.com,North America,Consumer,2026-08-14
+CUST-0102,Julian Hayes,julian.hayes.102@example.com,Europe,Consumer,2025-08-27
+CUST-0103,Elena Nakamura,elena.nakamura.103@example.com,Europe,Pro,2026-08-25
+CUST-0104,Meera Thompson,meera.thompson.104@example.com,Europe,Consumer,2026-04-11
+CUST-0105,Vikram Hayes,vikram.hayes.105@example.com,North America,Pro,2026-07-10
+CUST-0106,Zara Reddy,zara.reddy.106@example.com,North America,Consumer,2024-06-26
+CUST-0107,Maya Alvarez,maya.alvarez.107@example.com,Latin America,Consumer,2026-07-27
+CUST-0108,Liam Sharma,liam.sharma.108@example.com,North America,Consumer,2024-12-17
+CUST-0109,Marcus Okafor,marcus.okafor.109@example.com,Europe,Consumer,2026-04-03
+CUST-0110,Marcus Patel,marcus.patel.110@example.com,Asia-Pacific,Pro,2024-09-18
+CUST-0111,Caleb Bennett,caleb.bennett.111@example.com,North America,Pro,2026-05-14
+CUST-0112,Daniel Sharma,daniel.sharma.112@example.com,North America,Consumer,2024-10-03
+CUST-0113,Mateo Singh,mateo.singh.113@example.com,Asia-Pacific,Consumer,2025-12-25
+CUST-0114,Hannah Sullivan,hannah.sullivan.114@example.com,Latin America,Pro,2026-02-18
+CUST-0115,Owen Foster,owen.foster.115@example.com,Europe,Enterprise,2025-08-31
+CUST-0116,Arjun Thompson,arjun.thompson.116@example.com,Asia-Pacific,Consumer,2025-02-21
+CUST-0117,Caleb Alvarez,caleb.alvarez.117@example.com,Asia-Pacific,Consumer,2026-08-06
+CUST-0118,Daniel Reyes,daniel.reyes.118@example.com,Europe,Consumer,2024-08-19
+CUST-0119,Marcus Reddy,marcus.reddy.119@example.com,North America,Consumer,2025-12-06
+CUST-0120,Liam Singh,liam.singh.120@example.com,North America,Consumer,2024-11-04
+CUST-0121,Marcus Nakamura,marcus.nakamura.121@example.com,North America,Consumer,2025-12-08
+CUST-0122,Mateo Bennett,mateo.bennett.122@example.com,North America,Pro,2025-07-04
+CUST-0123,Arjun Morales,arjun.morales.123@example.com,Latin America,Consumer,2026-07-24
+CUST-0124,Julian Okafor,julian.okafor.124@example.com,Europe,Enterprise,2025-04-02
+CUST-0125,Caleb Okafor,caleb.okafor.125@example.com,Asia-Pacific,Enterprise,2025-08-04
+CUST-0126,Kavya Gupta,kavya.gupta.126@example.com,Asia-Pacific,Pro,2025-10-13
+CUST-0127,Zara Brooks,zara.brooks.127@example.com,Europe,Consumer,2025-05-11
+CUST-0128,Elena Okafor,elena.okafor.128@example.com,Asia-Pacific,Pro,2024-10-09
+CUST-0129,Hannah Gupta,hannah.gupta.129@example.com,North America,Consumer,2025-12-30
+CUST-0130,Elena Patel,elena.patel.130@example.com,North America,Consumer,2025-09-16
+CUST-0131,Priya Chen,priya.chen.131@example.com,North America,Consumer,2025-09-09
+CUST-0132,Oliver Sullivan,oliver.sullivan.132@example.com,Asia-Pacific,Consumer,2026-07-11
+CUST-0133,Owen Bennett,owen.bennett.133@example.com,North America,Consumer,2024-06-20
+CUST-0134,Meera Gupta,meera.gupta.134@example.com,North America,Enterprise,2025-01-16
+CUST-0135,Vikram Martinez,vikram.martinez.135@example.com,Asia-Pacific,Consumer,2026-07-13
+CUST-0136,Aarav Alvarez,aarav.alvarez.136@example.com,North America,Consumer,2024-11-04
+CUST-0137,Zara Singh,zara.singh.137@example.com,Europe,Consumer,2025-01-10
+CUST-0138,Mateo Brooks,mateo.brooks.138@example.com,Asia-Pacific,Consumer,2026-02-12
+CUST-0139,Meera Kowalski,meera.kowalski.139@example.com,Asia-Pacific,Consumer,2025-04-15
+CUST-0140,Sophia Morales,sophia.morales.140@example.com,North America,Consumer,2026-04-25
+CUST-0141,Clara Okafor,clara.okafor.141@example.com,North America,Pro,2024-08-17
+CUST-0142,Julian Alvarez,julian.alvarez.142@example.com,North America,Pro,2026-05-02
+CUST-0143,Hannah Kowalski,hannah.kowalski.143@example.com,Asia-Pacific,Consumer,2024-07-13
+CUST-0144,Chloe Gupta,chloe.gupta.144@example.com,Europe,Consumer,2025-11-01
+CUST-0145,Vikram Sullivan,vikram.sullivan.145@example.com,North America,Consumer,2025-10-15
+CUST-0146,Sophia Bennett,sophia.bennett.146@example.com,Latin America,Consumer,2025-09-14
+CUST-0147,Marcus Singh,marcus.singh.147@example.com,Europe,Pro,2026-03-29
+CUST-0148,Lucas Hayes,lucas.hayes.148@example.com,Asia-Pacific,Consumer,2025-10-09
+CUST-0149,Mateo Bennett,mateo.bennett.149@example.com,Asia-Pacific,Consumer,2025-04-27
+CUST-0150,Tessa Alvarez,tessa.alvarez.150@example.com,Asia-Pacific,Consumer,2025-09-05
+CUST-0151,Zara Sharma,zara.sharma.151@example.com,Europe,Consumer,2025-05-11
+CUST-0152,Aarav Reyes,aarav.reyes.152@example.com,Asia-Pacific,Consumer,2025-01-04
+CUST-0153,Chloe Brooks,chloe.brooks.153@example.com,North America,Pro,2026-05-20
+CUST-0154,Arjun Brooks,arjun.brooks.154@example.com,Europe,Consumer,2024-12-13
+CUST-0155,Liam Alvarez,liam.alvarez.155@example.com,Asia-Pacific,Consumer,2026-07-17
+CUST-0156,Zara Reyes,zara.reyes.156@example.com,Europe,Consumer,2026-08-21
+CUST-0157,Aarav Martinez,aarav.martinez.157@example.com,North America,Consumer,2025-02-05
+CUST-0158,Ananya Morales,ananya.morales.158@example.com,North America,Consumer,2025-05-19
+CUST-0159,Emma Gupta,emma.gupta.159@example.com,North America,Pro,2025-03-05
+CUST-0160,Ananya Brooks,ananya.brooks.160@example.com,North America,Pro,2025-04-20
+CUST-0161,Sophia Gupta,sophia.gupta.161@example.com,Latin America,Pro,2024-12-14
+CUST-0162,Ethan Reyes,ethan.reyes.162@example.com,North America,Consumer,2026-07-19
+CUST-0163,Daniel Hayes,daniel.hayes.163@example.com,North America,Consumer,2024-12-16
+CUST-0164,Ananya Alvarez,ananya.alvarez.164@example.com,North America,Consumer,2026-05-27
+CUST-0165,Kavya Singh,kavya.singh.165@example.com,North America,Enterprise,2025-12-19
+CUST-0166,Ananya Singh,ananya.singh.166@example.com,Europe,Pro,2024-09-14
+CUST-0167,Tessa Patel,tessa.patel.167@example.com,Europe,Consumer,2025-08-26
+CUST-0168,Oliver Thompson,oliver.thompson.168@example.com,Latin America,Consumer,2025-10-03
+CUST-0169,Sophia Martinez,sophia.martinez.169@example.com,North America,Consumer,2026-03-07
+CUST-0170,Elena Chen,elena.chen.170@example.com,North America,Pro,2025-04-08
+CUST-0171,Liam Alvarez,liam.alvarez.171@example.com,North America,Pro,2026-02-11
+CUST-0172,Hannah Hayes,hannah.hayes.172@example.com,North America,Consumer,2025-09-05
+CUST-0173,Clara Sharma,clara.sharma.173@example.com,North America,Consumer,2025-08-14
+CUST-0174,Ananya Morales,ananya.morales.174@example.com,Europe,Consumer,2026-06-28
+CUST-0175,Sophia Nakamura,sophia.nakamura.175@example.com,Europe,Consumer,2024-08-23
+CUST-0176,Priya Alvarez,priya.alvarez.176@example.com,North America,Consumer,2024-06-03
+CUST-0177,Emma Sharma,emma.sharma.177@example.com,Europe,Consumer,2024-07-04
+CUST-0178,Zara Reddy,zara.reddy.178@example.com,Asia-Pacific,Pro,2025-09-08
+CUST-0179,Liam Alvarez,liam.alvarez.179@example.com,Latin America,Pro,2026-03-03
+CUST-0180,Julian Nakamura,julian.nakamura.180@example.com,Europe,Consumer,2026-03-26
+CUST-0181,Noah Brooks,noah.brooks.181@example.com,Asia-Pacific,Consumer,2024-11-17
+CUST-0182,Sana Reddy,sana.reddy.182@example.com,Europe,Pro,2025-03-23
+CUST-0183,Mateo Kowalski,mateo.kowalski.183@example.com,Europe,Consumer,2025-07-18
+CUST-0184,Lucas Foster,lucas.foster.184@example.com,Europe,Consumer,2026-02-03
+CUST-0185,Maya Bennett,maya.bennett.185@example.com,Asia-Pacific,Consumer,2024-06-27
+CUST-0186,Liam Alvarez,liam.alvarez.186@example.com,Latin America,Pro,2026-01-11
+CUST-0187,Julian Patel,julian.patel.187@example.com,Latin America,Consumer,2025-03-03
+CUST-0188,Julian Chen,julian.chen.188@example.com,Asia-Pacific,Consumer,2025-11-14
+CUST-0189,Vikram Sharma,vikram.sharma.189@example.com,Latin America,Consumer,2026-01-21
+CUST-0190,Emma Reyes,emma.reyes.190@example.com,Latin America,Consumer,2025-07-24
+CUST-0191,Oliver Sullivan,oliver.sullivan.191@example.com,Europe,Pro,2025-05-04
+CUST-0192,Emma Reyes,emma.reyes.192@example.com,North America,Enterprise,2026-07-19
+CUST-0193,Kavya Chen,kavya.chen.193@example.com,Europe,Consumer,2025-04-28
+CUST-0194,Sophia Okafor,sophia.okafor.194@example.com,Asia-Pacific,Pro,2024-06-02
+CUST-0195,Elena Gupta,elena.gupta.195@example.com,Europe,Consumer,2025-11-13
+CUST-0196,Chloe Hayes,chloe.hayes.196@example.com,Asia-Pacific,Consumer,2026-07-19
+CUST-0197,Maya Nakamura,maya.nakamura.197@example.com,North America,Consumer,2025-03-22
+CUST-0198,Mateo Reyes,mateo.reyes.198@example.com,North America,Enterprise,2026-02-14
+CUST-0199,Sana Alvarez,sana.alvarez.199@example.com,Asia-Pacific,Consumer,2024-06-15
+CUST-0200,Kavya Bennett,kavya.bennett.200@example.com,North America,Enterprise,2024-09-25
+CUST-0201,Mateo Kowalski,mateo.kowalski.201@example.com,Europe,Consumer,2026-06-04
+CUST-0202,Ananya Foster,ananya.foster.202@example.com,Asia-Pacific,Consumer,2025-10-08
+CUST-0203,Nadia Alvarez,nadia.alvarez.203@example.com,Europe,Consumer,2024-12-13
+CUST-0204,Clara Hayes,clara.hayes.204@example.com,Europe,Pro,2024-08-11
+CUST-0205,Lucas Bennett,lucas.bennett.205@example.com,North America,Pro,2025-03-01
+CUST-0206,Owen Patel,owen.patel.206@example.com,North America,Consumer,2026-01-23
+CUST-0207,Julian Reyes,julian.reyes.207@example.com,Asia-Pacific,Consumer,2025-10-09
+CUST-0208,Chloe Sullivan,chloe.sullivan.208@example.com,Europe,Consumer,2025-09-10
+CUST-0209,Clara Sullivan,clara.sullivan.209@example.com,Asia-Pacific,Enterprise,2025-01-31
+CUST-0210,Julian Okafor,julian.okafor.210@example.com,North America,Pro,2024-07-15
+CUST-0211,Oliver Reyes,oliver.reyes.211@example.com,Asia-Pacific,Pro,2025-07-01
+CUST-0212,Elena Singh,elena.singh.212@example.com,Europe,Consumer,2025-10-28
+CUST-0213,Julian Sullivan,julian.sullivan.213@example.com,Asia-Pacific,Pro,2025-08-25
+CUST-0214,Sophia Foster,sophia.foster.214@example.com,Latin America,Consumer,2024-10-26
+CUST-0215,Emma Singh,emma.singh.215@example.com,North America,Pro,2025-02-27
+CUST-0216,Oliver Hayes,oliver.hayes.216@example.com,Europe,Consumer,2025-05-03
+CUST-0217,Tessa Gupta,tessa.gupta.217@example.com,North America,Consumer,2026-06-06
+CUST-0218,Arjun Reyes,arjun.reyes.218@example.com,Asia-Pacific,Consumer,2024-08-10
+CUST-0219,Zara Reddy,zara.reddy.219@example.com,Latin America,Pro,2025-08-19
+CUST-0220,Sophia Kowalski,sophia.kowalski.220@example.com,Europe,Pro,2024-06-30
+CUST-0221,Maya Sullivan,maya.sullivan.221@example.com,Asia-Pacific,Consumer,2025-06-19
+CUST-0222,Emma Singh,emma.singh.222@example.com,North America,Consumer,2026-04-30
+CUST-0223,Sana Thompson,sana.thompson.223@example.com,North America,Consumer,2025-06-27
+CUST-0224,Hannah Alvarez,hannah.alvarez.224@example.com,Europe,Consumer,2025-01-24
+CUST-0225,Mateo Brooks,mateo.brooks.225@example.com,Europe,Consumer,2025-09-20
+CUST-0226,Arjun Reddy,arjun.reddy.226@example.com,Europe,Consumer,2025-08-27
+CUST-0227,Chloe Morales,chloe.morales.227@example.com,North America,Enterprise,2026-05-08
+CUST-0228,Lucas Sharma,lucas.sharma.228@example.com,Asia-Pacific,Consumer,2025-06-29
+CUST-0229,Tessa Reyes,tessa.reyes.229@example.com,North America,Consumer,2025-06-03
+CUST-0230,Julian Reddy,julian.reddy.230@example.com,Latin America,Consumer,2026-04-06
+CUST-0231,Rohan Brooks,rohan.brooks.231@example.com,North America,Pro,2026-08-06
+CUST-0232,Meera Chen,meera.chen.232@example.com,Latin America,Pro,2025-03-21
+CUST-0233,Caleb Alvarez,caleb.alvarez.233@example.com,Europe,Consumer,2026-03-14
+CUST-0234,Ethan Hayes,ethan.hayes.234@example.com,North America,Pro,2026-07-26
+CUST-0235,Elena Singh,elena.singh.235@example.com,Europe,Enterprise,2026-03-24
+CUST-0236,Maya Reddy,maya.reddy.236@example.com,Asia-Pacific,Consumer,2025-06-09
+CUST-0237,Meera Singh,meera.singh.237@example.com,North America,Consumer,2026-07-06
+CUST-0238,Emma Thompson,emma.thompson.238@example.com,North America,Pro,2025-06-10
+CUST-0239,Daniel Foster,daniel.foster.239@example.com,Latin America,Pro,2025-02-19
+CUST-0240,Clara Reyes,clara.reyes.240@example.com,Latin America,Consumer,2025-05-13
+CUST-0241,Sana Kowalski,sana.kowalski.241@example.com,Europe,Consumer,2026-07-13
+CUST-0242,Zara Okafor,zara.okafor.242@example.com,Latin America,Pro,2025-06-10
+CUST-0243,Liam Okafor,liam.okafor.243@example.com,North America,Consumer,2025-09-09
+CUST-0244,Chloe Brooks,chloe.brooks.244@example.com,Europe,Pro,2025-06-16
+CUST-0245,Sophia Alvarez,sophia.alvarez.245@example.com,Europe,Consumer,2025-12-27
+CUST-0246,Oliver Hayes,oliver.hayes.246@example.com,North America,Consumer,2025-09-19
+CUST-0247,Clara Reddy,clara.reddy.247@example.com,Europe,Consumer,2024-07-17
+CUST-0248,Maya Reddy,maya.reddy.248@example.com,Latin America,Consumer,2025-01-27
+CUST-0249,Arjun Gupta,arjun.gupta.249@example.com,North America,Consumer,2026-04-18
+CUST-0250,Meera Gupta,meera.gupta.250@example.com,North America,Pro,2024-11-06
+CUST-0251,Arjun Bennett,arjun.bennett.251@example.com,Europe,Pro,2026-02-21
+CUST-0252,Emma Brooks,emma.brooks.252@example.com,North America,Consumer,2025-08-29
+CUST-0253,Mateo Alvarez,mateo.alvarez.253@example.com,Asia-Pacific,Consumer,2026-05-04
+CUST-0254,Chloe Gupta,chloe.gupta.254@example.com,Latin America,Consumer,2024-08-02
+CUST-0255,Rohan Brooks,rohan.brooks.255@example.com,North America,Consumer,2025-09-09
+CUST-0256,Liam Nakamura,liam.nakamura.256@example.com,Europe,Consumer,2024-06-22
+CUST-0257,Maya Sullivan,maya.sullivan.257@example.com,North America,Consumer,2025-12-31
+CUST-0258,Ethan Martinez,ethan.martinez.258@example.com,Asia-Pacific,Consumer,2026-01-22
+CUST-0259,Ethan Alvarez,ethan.alvarez.259@example.com,North America,Consumer,2026-02-01
+CUST-0260,Aarav Brooks,aarav.brooks.260@example.com,Asia-Pacific,Consumer,2024-10-12
+CUST-0001,Vikram Kowalski,vikram.kowalski.1@example.com,North America,Consumer,2025-01-15
+CUST-0016,Zara Thompson,zara.thompson.16@example.com,Europe,Consumer,2026-03-18

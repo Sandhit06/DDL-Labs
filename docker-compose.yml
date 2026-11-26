@@ -1,0 +1,21 @@
+services:
+  pulsebi:
+    build: .
+    container_name: pulsebi-agent
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      DATABASE_PATH: /app/data/pulsebi.db
+      RAW_DATA_DIR: /app/data/raw
+      INACTIVE_DAYS_THRESHOLD: ${INACTIVE_DAYS_THRESHOLD:-60}
+      MAX_SQL_ROWS: ${MAX_SQL_ROWS:-200}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-3-5-sonnet-latest}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+    restart: unless-stopped
